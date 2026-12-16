@@ -3618,7 +3618,13 @@
         return;
       }
 
-      answers[optIdx] = chosenVal;
+      // En "Corrección al enviar", volver a pulsar la misma opción la desmarca.
+      // El comportamiento de selección de los demás modos se mantiene igual.
+      if (store.selectedMode === 'end_grading' && answers[optIdx] === chosenVal) {
+        answers[optIdx] = null;
+      } else {
+        answers[optIdx] = chosenVal;
+      }
 
       if (store.selectedMode === 'instant_on_error') {
         if (chosenVal !== q.options[optIdx].answer) {
