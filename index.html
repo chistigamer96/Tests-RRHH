@@ -83,15 +83,24 @@
       max-width: 28rem; /* ~448px en iPhone */
     }
 
+    @media (orientation: landscape) {
+      .responsive-app-shell {
+        width: 95%; /* Encogimiento horizontal de aprox. un 5% al girar en horizontal */
+        max-width: 26.6rem;
+      }
+    }
+
     @media (min-width: 768px) {
       .responsive-app-shell {
+        width: 100%;
         max-width: 48rem; /* Tablet en vertical: más grande que en iPhone */
       }
     }
 
     @media (min-width: 768px) and (orientation: landscape) {
       .responsive-app-shell {
-        max-width: 68rem; /* Tablet en horizontal: se agranda aún más aprovechando el giro */
+        width: 95%; /* Encogimiento horizontal de aprox. un 5% en tablet apaisada */
+        max-width: 64.6rem;
       }
     }
   </style>
