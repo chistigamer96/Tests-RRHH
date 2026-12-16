@@ -249,7 +249,7 @@
       <button
         type="button"
         data-mode="instant_on_error"
-        class="mode-select-btn tap-bounce w-full text-left bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/80 dark:border-gray-800 shadow-ios flex items-start justify-between gap-3"
+        class="mode-select-btn tap-bounce w-full text-left bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/50 dark:to-orange-950/40 rounded-3xl p-4 border border-amber-200 dark:border-amber-800/80 shadow-ios flex items-start justify-between gap-3"
       >
         <div class="space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 px-2 py-0.5 rounded-full">
@@ -262,13 +262,13 @@
             Si fallas una respuesta se corrige al instante, muestra la información del temario y bloquea esa respuesta para no cambiarla.
           </p>
         </div>
-        <span class="text-blue-600 dark:text-blue-400 font-bold text-lg shrink-0">›</span>
+        <span class="text-amber-700 dark:text-amber-300 font-bold text-lg shrink-0">›</span>
       </button>
 
       <button
         type="button"
         data-mode="end_grading"
-        class="mode-select-btn tap-bounce w-full text-left bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/80 dark:border-gray-800 shadow-ios flex items-start justify-between gap-3"
+        class="mode-select-btn tap-bounce w-full text-left bg-gradient-to-r from-sky-50 to-blue-50 dark:from-sky-950/50 dark:to-blue-950/40 rounded-3xl p-4 border border-sky-200 dark:border-sky-800/80 shadow-ios flex items-start justify-between gap-3"
       >
         <div class="space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950/70 px-2 py-0.5 rounded-full">
@@ -281,13 +281,13 @@
             Puedes cambiar y corregir libremente tus respuestas mientras avanzas o retrocedes hasta pulsar Enviar en la última pregunta.
           </p>
         </div>
-        <span class="text-blue-600 dark:text-blue-400 font-bold text-lg shrink-0">›</span>
+        <span class="text-sky-700 dark:text-sky-300 font-bold text-lg shrink-0">›</span>
       </button>
 
       <button
         type="button"
         data-mode="wrong_only"
-        class="mode-select-btn tap-bounce w-full text-left bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/80 dark:border-gray-800 shadow-ios flex items-start justify-between gap-3"
+        class="mode-select-btn tap-bounce w-full text-left bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-950/50 dark:to-pink-950/40 rounded-3xl p-4 border border-rose-200 dark:border-rose-800/80 shadow-ios flex items-start justify-between gap-3"
       >
         <div class="space-y-1">
           <div class="flex items-center gap-2">
@@ -303,7 +303,7 @@
             Repasa únicamente las preguntas falladas en tests anteriores (sin duplicados, aunque las hayas fallado más de una vez).
           </p>
         </div>
-        <span class="text-blue-600 dark:text-blue-400 font-bold text-lg shrink-0">›</span>
+        <span class="text-rose-700 dark:text-rose-300 font-bold text-lg shrink-0">›</span>
       </button>
 
       <div class="flex justify-end px-1">
@@ -333,15 +333,10 @@
 
       <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-3.5 border border-gray-200/70 dark:border-gray-800/80 shadow-ios space-y-2.5">
         <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-gray-400 px-1">
-          Bloques (Bloque 1–7)
+          Bloques y General
         </div>
-        <div id="topicsGridContainer" class="grid grid-cols-2 gap-2"></div>
-
-        <div class="pt-1 border-t border-gray-100 dark:border-gray-800">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 px-1 mb-1.5">
-            General
-          </div>
-          <div id="generalScopeContainer"></div>
+        <div id="topicsGridContainer" class="grid grid-cols-2 gap-2">
+          <div id="generalScopeContainer" class="contents"></div>
         </div>
       </div>
 
@@ -3178,11 +3173,11 @@
 
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'tap-bounce w-full text-left bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/80 dark:border-gray-800 shadow-ios flex items-center justify-between gap-3 hover:border-blue-400 dark:hover:border-blue-600';
+        card.className = 'group tap-bounce w-full text-left bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-950/60 dark:via-teal-950/50 dark:to-cyan-950/60 rounded-3xl p-4 border border-emerald-200 dark:border-emerald-800/80 shadow-ios flex items-center justify-between gap-3 hover:border-emerald-400 dark:hover:border-emerald-600';
         card.innerHTML = `
           <div class="space-y-1 min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200">
                 ${qCount} ${qCount === 1 ? 'pregunta' : 'preguntas'}
               </span>
               ${
@@ -3193,15 +3188,17 @@
                   : ''
               }
             </div>
-            <h3 class="text-base font-extrabold text-gray-900 dark:text-white truncate">
+            <h3 class="text-base font-extrabold text-emerald-950 dark:text-emerald-100 truncate">
               ${escapeHtml(subj.name)}
             </h3>
             <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">
               ${escapeHtml(subj.description || 'Asignatura configurada para test de Verdadero y Falso.')}
             </p>
           </div>
-          <span class="w-9 h-9 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center font-extrabold text-lg shrink-0">
-            ›
+          <span class="w-10 h-10 rounded-full bg-emerald-600 dark:bg-emerald-500 text-white inline-flex items-center justify-center shrink-0 shadow-md ring-4 ring-emerald-100 dark:ring-emerald-900/60 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+            <svg class="block w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </span>
         `;
 
@@ -3271,7 +3268,7 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `tap-bounce w-full text-left p-3 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/80 dark:bg-gray-900/60 hover:border-blue-400 dark:hover:border-blue-600 flex items-center justify-between gap-2 ${blockName === 'Bloque 7' ? 'col-span-2' : ''}`;
+        btn.className = 'tap-bounce w-full text-left p-3 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/80 dark:bg-gray-900/60 hover:border-blue-400 dark:hover:border-blue-600 flex items-center justify-between gap-2';
         btn.innerHTML = `
           <div class="min-w-0">
             <div class="text-xs sm:text-sm font-bold text-gray-900 dark:text-white truncate">${escapeHtml(blockName)}</div>
@@ -3303,7 +3300,7 @@
         </span>
       `;
       generalBtn.addEventListener('click', () => startTestSession('General'));
-      els.generalScopeContainer.appendChild(generalBtn);
+      els.topicsGridContainer.appendChild(generalBtn);
 
       const allSubjQuestions = store.questions.filter((q) => q.subjectId === subj.id);
       const totalCount = store.selectedMode === 'wrong_only'
@@ -3381,6 +3378,49 @@
       `;
       fullBtn.addEventListener('click', () => startTestSession('Test Completo', { forceNewRandom: true }));
       els.fullTestContainer.appendChild(fullBtn);
+
+      if (store.selectedMode === 'instant_on_error' || store.selectedMode === 'end_grading') {
+        const examModelBtn = document.createElement('button');
+        examModelBtn.type = 'button';
+        examModelBtn.className = 'tap-bounce w-full text-left p-3.5 rounded-2xl border border-violet-200 dark:border-violet-800/70 bg-violet-50/80 dark:bg-violet-950/25 hover:border-violet-400 flex items-center justify-between gap-3';
+        examModelBtn.innerHTML = `
+          <div>
+            <div class="text-sm font-extrabold text-violet-950 dark:text-violet-200">Modelo de examen</div>
+            <div class="text-[11px] text-violet-800/80 dark:text-violet-300/80">20 preguntas aleatorias · ${escapeHtml(subj.name)}</div>
+          </div>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white dark:bg-[#1C1C1E] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 shrink-0">20 preguntas</span>
+        `;
+        examModelBtn.addEventListener('click', startExamModelSession);
+        els.fullTestContainer.appendChild(examModelBtn);
+      }
+    }
+
+    function startExamModelSession() {
+      const subj = getActiveSubject();
+      const pool = store.questions.filter((q) => q.subjectId === subj.id && Array.isArray(q.options) && q.options.length === 4);
+      if (pool.length < 20) {
+        showToast(`Solo hay ${pool.length} preguntas disponibles con 4 opciones.`, 'error');
+        return;
+      }
+      const selectedQuestions = shuffleArray(pool).slice(0, 20);
+      const shuffledOptionsByQId = {};
+      selectedQuestions.forEach((q) => {
+        // Se barajan los objetos completos para que cada respuesta y explicación
+        // permanezca vinculada a su afirmación.
+        shuffledOptionsByQId[q.id] = shuffleArray(q.options.map((opt, originalIndex) => ({ ...opt, _originalIndex: originalIndex })));
+      });
+      store.selectedScope = 'Modelo de examen';
+      store.session = {
+        questionIds: selectedQuestions.map((q) => q.id),
+        currentIndex: 0,
+        answersByQId: {},
+        lockedByQId: {},
+        shuffledOptionsByQId,
+        isExamModel: true,
+        lastSummary: null
+      };
+      saveStore();
+      navigateTo('question');
     }
 
     /* =====================================================================
@@ -3832,6 +3872,7 @@
     function submitTestAndShowSummary() {
       let totalStatements = 0;
       let correctStatements = 0;
+      let examGrade = 0;
       const failedItems = [];
       const clearedWrongQuestions = [];
 
@@ -3841,12 +3882,15 @@
 
         const answers = ensureQuestionAnswers(q.id);
         const wrongOptions = [];
+        const displayedOptions = getQuestionOptions(q);
+        let correctInQuestion = 0;
 
-        q.options.forEach((opt, optIdx) => {
+        displayedOptions.forEach((opt, optIdx) => {
           totalStatements += 1;
           const userAns = answers[optIdx];
           if (userAns === opt.answer) {
             correctStatements += 1;
+            correctInQuestion += 1;
           } else {
             wrongOptions.push({
               optIndex: optIdx + 1,
@@ -3857,6 +3901,11 @@
             });
           }
         });
+
+        if (store.session.isExamModel) {
+          if (correctInQuestion === 4) examGrade += 0.5;
+          else if (correctInQuestion === 3) examGrade += 0.3;
+        }
 
         if (wrongOptions.length > 0) {
           recordWrongQuestion(q.id);
@@ -3881,6 +3930,8 @@
         totalStatements,
         failedCount: failedItems.length,
         totalQuestions: store.session.questionIds.length,
+        isExamModel: Boolean(store.session.isExamModel),
+        examGrade: Math.round(examGrade * 10) / 10,
         failedItems,
         clearedWrongQuestions
       };
@@ -3926,10 +3977,15 @@
         `
         : '';
 
+      const examGradeBanner = summary.isExamModel
+        ? `<div class="rounded-2xl p-3.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 text-violet-950 dark:text-violet-200"><div class="text-[10px] font-extrabold uppercase tracking-wider">Nota del examen</div><div class="text-2xl font-black mt-0.5">${summary.examGrade.toFixed(1).replace('.', ',')}/10</div></div>`
+        : '';
+
       if (summary.failedItems.length === 0) {
         els.summaryHeadline.textContent = '¡Pleno! No has fallado ninguna pregunta';
         els.summarySubheadline.textContent = `Has acertado las ${summary.totalStatements} afirmaciones de ${summary.totalQuestions} ${summary.totalQuestions === 1 ? 'pregunta' : 'preguntas'}.`;
         els.summaryFailedScheme.innerHTML = `
+          ${examGradeBanner}
           ${clearedBanner}
           <div class="rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs font-semibold">
             Excelente trabajo. En este envío no se ha registrado ninguna pregunta fallada.
@@ -3985,6 +4041,7 @@
         .join('');
 
       els.summaryFailedScheme.innerHTML = `
+        ${examGradeBanner}
         ${clearedBanner}
         <div class="rounded-2xl p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 space-y-1.5">
           <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">
