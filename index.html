@@ -85,8 +85,8 @@
 
     @media (orientation: landscape) {
       .responsive-app-shell {
-        width: 95%; /* Encogimiento horizontal de aprox. un 5% al girar en horizontal */
-        max-width: 26.6rem;
+        width: 90%; /* Encogimiento horizontal adicional de aprox. un 5% al girar en horizontal */
+        max-width: 25.27rem;
       }
     }
 
@@ -99,8 +99,8 @@
 
     @media (min-width: 768px) and (orientation: landscape) {
       .responsive-app-shell {
-        width: 95%; /* Encogimiento horizontal de aprox. un 5% en tablet apaisada */
-        max-width: 64.6rem;
+        width: 90%; /* Encogimiento horizontal adicional de aprox. un 5% en tablet apaisada */
+        max-width: 61.37rem;
       }
     }
   </style>
@@ -256,7 +256,7 @@
             Opción 1 · Corrección al fallar
           </span>
           <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white">
-            Corrección automática al fallar + temario
+            Corrección automática al fallar
           </h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
             Si fallas una respuesta se corrige al instante, muestra la información del temario y bloquea esa respuesta para no cambiarla.
@@ -349,7 +349,7 @@
         <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 px-1">
           Test Completo
         </div>
-        <div id="fullTestContainer"></div>
+        <div id="fullTestContainer" class="space-y-2"></div>
       </div>
     </section>
 
@@ -2893,6 +2893,7 @@
       subjects: structuredClone(DEFAULT_SUBJECTS),
       questions: structuredClone(DEFAULT_QUESTIONS),
       wrongQuestionIds: [],
+      fullTestProgress: {},
       activeSubjectId: 'rrhh',
       currentView: 'subjects',
       selectedMode: 'instant_on_error',
@@ -2951,6 +2952,9 @@
         if (Array.isArray(parsed.wrongQuestionIds)) {
           store.wrongQuestionIds = Array.from(new Set(parsed.wrongQuestionIds));
         }
+        if (parsed.fullTestProgress && typeof parsed.fullTestProgress === 'object') {
+          store.fullTestProgress = parsed.fullTestProgress;
+        }
         if (typeof parsed.activeSubjectId === 'string') {
           store.activeSubjectId = parsed.activeSubjectId;
         }
@@ -2973,6 +2977,7 @@
           subjects: store.subjects,
           questions: store.questions,
           wrongQuestionIds: Array.from(new Set(store.wrongQuestionIds)),
+          fullTestProgress: store.fullTestProgress,
           activeSubjectId: store.activeSubjectId,
           selectedMode: store.selectedMode,
           selectedScope: store.selectedScope
@@ -3024,7 +3029,68 @@
       return 'Test';
     }
 
+    function shuffleArray(items) {
+      const arr = items.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function getFullTestKey(subjectId, mode) {
+      return `${subjectId || 'rrhh'}::${mode || 'instant_on_error'}`;
+    }
+
+    function hasAnyAnswerForQuestion(qId, answersObj) {
+      const list = answersObj && Array.isArray(answersObj[qId]) ? answersObj[qId] : null;
+      return Boolean(list && list.some((val) => val === 'V' || val === 'F'));
+    }
+
+    function syncFullTestProgressFromSession() {
+      if (store.selectedScope !== 'Test Completo') return;
+      const subj = getActiveSubject();
+      if (!subj) return;
+      const key = getFullTestKey(subj.id, store.selectedMode);
+      const currentEntry = store.fullTestProgress[key];
+      if (!currentEntry || currentEntry.completed) return;
+
+      const questionIds = store.session.questionIds || [];
+      const answersByQId = store.session.answersByQId || {};
+      const answeredIds = questionIds.filter((qId) => hasAnyAnswerForQuestion(qId, answersByQId));
+      const remainingIds = questionIds.filter((qId) => !hasAnyAnswerForQuestion(qId, answersByQId));
+
+      let nextIndex = store.session.currentIndex || 0;
+      if (answeredIds.length > 0 && remainingIds.length > 0) {
+        const lastAnsweredIdx = questionIds.reduce((acc, qId, idx) => (
+          hasAnyAnswerForQuestion(qId, answersByQId) ? idx : acc
+        ), -1);
+        if (lastAnsweredIdx >= 0 && lastAnsweredIdx + 1 < questionIds.length) {
+          nextIndex = lastAnsweredIdx + 1;
+        } else {
+          const firstUnanswered = questionIds.findIndex((qId) => !hasAnyAnswerForQuestion(qId, answersByQId));
+          if (firstUnanswered >= 0) nextIndex = firstUnanswered;
+        }
+      }
+
+      store.fullTestProgress[key] = {
+        completed: false,
+        questionIds: questionIds.slice(),
+        currentIndex: nextIndex,
+        answeredIds,
+        remainingIds,
+        answersByQId: structuredClone(answersByQId),
+        lockedByQId: structuredClone(store.session.lockedByQId || {})
+      };
+    }
+
     function navigateTo(viewName) {
+      if (store.currentView === 'question' && viewName !== 'question' && viewName !== 'summary' && store.selectedScope === 'Test Completo') {
+        syncFullTestProgressFromSession();
+        saveStore();
+      }
       store.currentView = viewName;
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3227,26 +3293,125 @@
         ? allSubjQuestions.filter((q) => store.wrongQuestionIds.includes(q.id)).length
         : allSubjQuestions.length;
 
+      const fullKey = getFullTestKey(subj.id, store.selectedMode);
+      const fullEntry = store.fullTestProgress[fullKey];
+      const hasUnfinishedFullTest = Boolean(
+        fullEntry &&
+        !fullEntry.completed &&
+        Array.isArray(fullEntry.questionIds) &&
+        fullEntry.questionIds.length > 0 &&
+        Array.isArray(fullEntry.answeredIds) &&
+        fullEntry.answeredIds.length > 0 &&
+        Array.isArray(fullEntry.remainingIds) &&
+        fullEntry.remainingIds.length > 0
+      );
+
+      if (hasUnfinishedFullTest) {
+        const doneCount = fullEntry.answeredIds.length;
+        const leftCount = fullEntry.remainingIds.length;
+        const statusBanner = document.createElement('div');
+        statusBanner.className = 'p-3 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 space-y-2';
+        statusBanner.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+              Test Completo en curso
+            </span>
+            <span class="text-[11px] font-extrabold text-amber-900 dark:text-amber-200">
+              Hechas: ${doneCount} · Faltan: ${leftCount}
+            </span>
+          </div>
+          <p class="text-[11px] text-amber-900/80 dark:text-amber-200/80 leading-snug">
+            No se ha terminado ni enviado este test completo. Puedes continuar desde la siguiente pregunta o empezar de nuevo con otro orden aleatorio.
+          </p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button
+              id="btnContinueFullTest"
+              type="button"
+              class="tap-bounce w-full py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm"
+            >
+              Continuar
+            </button>
+            <button
+              id="btnRestartFullTest"
+              type="button"
+              class="tap-bounce w-full py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white dark:bg-[#1C1C1E] text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
+            >
+              Empezar de nuevo
+            </button>
+          </div>
+        `;
+        els.fullTestContainer.appendChild(statusBanner);
+
+        statusBanner.querySelector('#btnContinueFullTest').addEventListener('click', () => {
+          continueFullTestSession(fullKey);
+        });
+        statusBanner.querySelector('#btnRestartFullTest').addEventListener('click', () => {
+          startTestSession('Test Completo', { forceNewRandom: true });
+        });
+      }
+
       const fullBtn = document.createElement('button');
       fullBtn.type = 'button';
       fullBtn.className = 'tap-bounce w-full text-left p-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-iosBtn flex items-center justify-between gap-3';
       fullBtn.innerHTML = `
         <div>
-          <div class="text-sm font-extrabold">Test Completo</div>
+          <div class="text-sm font-extrabold">Test Completo ${hasUnfinishedFullTest ? '· Nuevo aleatorio' : '· Aleatorio'}</div>
           <div class="text-[11px] text-blue-100">Bloques 1–7 + General de ${escapeHtml(subj.name)}</div>
         </div>
         <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/20 shrink-0">
           ${totalCount} ${totalCount === 1 ? 'pregunta' : 'preguntas'}
         </span>
       `;
-      fullBtn.addEventListener('click', () => startTestSession('Test Completo'));
+      fullBtn.addEventListener('click', () => startTestSession('Test Completo', { forceNewRandom: true }));
       els.fullTestContainer.appendChild(fullBtn);
     }
 
     /* =====================================================================
        VISTA 5: SESIÓN DE PREGUNTAS, RESPUESTAS V/F Y NAVEGACIÓN
        ===================================================================== */
-    function startTestSession(scope) {
+    function continueFullTestSession(fullKey) {
+      const entry = store.fullTestProgress[fullKey];
+      if (!entry || !Array.isArray(entry.questionIds) || !entry.questionIds.length) {
+        startTestSession('Test Completo', { forceNewRandom: true });
+        return;
+      }
+
+      const validIds = entry.questionIds.filter((qId) => store.questions.some((q) => q.id === qId));
+      if (!validIds.length) {
+        startTestSession('Test Completo', { forceNewRandom: true });
+        return;
+      }
+
+      const answersByQId = structuredClone(entry.answersByQId || {});
+      const lockedByQId = structuredClone(entry.lockedByQId || {});
+
+      const lastAnsweredIdx = validIds.reduce((acc, qId, idx) => (
+        hasAnyAnswerForQuestion(qId, answersByQId) ? idx : acc
+      ), -1);
+
+      let targetIdx = typeof entry.currentIndex === 'number' ? entry.currentIndex : 0;
+      if (lastAnsweredIdx >= 0 && lastAnsweredIdx + 1 < validIds.length) {
+        targetIdx = lastAnsweredIdx + 1;
+      } else {
+        const firstRemaining = validIds.findIndex((qId) => !hasAnyAnswerForQuestion(qId, answersByQId));
+        if (firstRemaining >= 0) targetIdx = firstRemaining;
+      }
+      targetIdx = Math.max(0, Math.min(validIds.length - 1, targetIdx));
+
+      store.selectedScope = 'Test Completo';
+      store.session = {
+        questionIds: validIds,
+        currentIndex: targetIdx,
+        answersByQId,
+        lockedByQId,
+        lastSummary: null
+      };
+
+      saveStore();
+      navigateTo('question');
+    }
+
+    function startTestSession(scope, options = {}) {
       const subj = getActiveSubject();
       store.selectedScope = scope;
 
@@ -3265,13 +3430,40 @@
         return;
       }
 
+      const isFullTest = scope === 'Test Completo';
+      const fullKey = getFullTestKey(subj.id, store.selectedMode);
+      const existingFull = isFullTest ? store.fullTestProgress[fullKey] : null;
+
+      if (isFullTest && !options.forceNewRandom && existingFull && !existingFull.completed && Array.isArray(existingFull.questionIds) && existingFull.questionIds.length > 0) {
+        const validExisting = existingFull.questionIds.filter((id) => pool.some((p) => p.id === id));
+        if (validExisting.length > 0) {
+          continueFullTestSession(fullKey);
+          return;
+        }
+      }
+
+      const orderedPool = isFullTest ? shuffleArray(pool) : pool;
+      const questionIds = orderedPool.map((q) => q.id);
+
       store.session = {
-        questionIds: pool.map((q) => q.id),
+        questionIds,
         currentIndex: 0,
         answersByQId: {},
         lockedByQId: {},
         lastSummary: null
       };
+
+      if (isFullTest) {
+        store.fullTestProgress[fullKey] = {
+          completed: false,
+          questionIds: questionIds.slice(),
+          currentIndex: 0,
+          answeredIds: [],
+          remainingIds: questionIds.slice(),
+          answersByQId: {},
+          lockedByQId: {}
+        };
+      }
 
       saveStore();
       navigateTo('question');
@@ -3356,9 +3548,12 @@
         removeWrongQuestion(q.id);
       }
 
+      syncFullTestProgressFromSession();
       saveStore();
       renderQuestionView();
     }
+
+    const neutralExplanationOpenByKey = {};
 
     function renderQuestionView() {
       const total = store.session.questionIds.length;
@@ -3368,6 +3563,7 @@
 
       const answers = ensureQuestionAnswers(q.id);
       const lockedFlags = ensureQuestionLockedFlags(q.id);
+      const showNeutralDropdowns = store.selectedMode === 'instant_on_error' || store.selectedMode === 'wrong_only';
 
       els.qProgressText.textContent = `Pregunta ${idx + 1} de ${total}`;
       els.qTopicBadge.textContent = normalizeTopicLabel(q.topic);
@@ -3416,6 +3612,27 @@
           `
           : '';
 
+        const dropdownKey = `${q.id}::${optIdx}`;
+        const isNeutralOpen = Boolean(neutralExplanationOpenByKey[dropdownKey]);
+        const neutralDropdownHtml = showNeutralDropdowns
+          ? `
+            <div class="mt-2">
+              <button
+                type="button"
+                data-dropdown-key="${escapeHtml(dropdownKey)}"
+                aria-expanded="${isNeutralOpen ? 'true' : 'false'}"
+                class="neutral-exp-toggle tap-bounce inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-gray-100 dark:bg-gray-800/90 text-gray-700 dark:text-gray-300 border border-gray-200/80 dark:border-gray-700"
+              >
+                <span>Explicación</span>
+                <span class="inline-block transition-transform duration-200 ${isNeutralOpen ? 'rotate-180' : 'rotate-0'}">▼</span>
+              </button>
+              <div class="${isNeutralOpen ? 'block' : 'hidden'} mt-1.5 p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900/80 border border-gray-200/70 dark:border-gray-800 text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
+                <span class="font-bold text-gray-900 dark:text-gray-100">Explicación:</span> ${escapeHtml(opt.explanation || 'Revisa este punto en el temario.')}
+              </div>
+            </div>
+          `
+          : '';
+
         row.innerHTML = `
           <div class="flex items-start gap-2.5">
             <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
@@ -3444,6 +3661,7 @@
                 ${escapeHtml(opt.text)}
               </p>
               ${explanationHtml}
+              ${neutralDropdownHtml}
             </div>
           </div>
         `;
@@ -3456,6 +3674,14 @@
           const optIdx = Number(btn.getAttribute('data-opt'));
           const val = btn.getAttribute('data-val');
           handleSelectVF(optIdx, val);
+        });
+      });
+
+      els.qOptionsContainer.querySelectorAll('.neutral-exp-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-dropdown-key');
+          neutralExplanationOpenByKey[key] = !neutralExplanationOpenByKey[key];
+          renderQuestionView();
         });
       });
 
@@ -3615,6 +3841,20 @@
         failedItems,
         clearedWrongQuestions
       };
+
+      if (store.selectedScope === 'Test Completo') {
+        const subj = getActiveSubject();
+        const fullKey = getFullTestKey(subj ? subj.id : 'rrhh', store.selectedMode);
+        store.fullTestProgress[fullKey] = {
+          completed: true,
+          questionIds: [],
+          currentIndex: 0,
+          answeredIds: [],
+          remainingIds: [],
+          answersByQId: {},
+          lockedByQId: {}
+        };
+      }
 
       saveStore();
       navigateTo('summary');
@@ -4075,7 +4315,7 @@
       els.btnResetWrongHistoryManager.addEventListener('click', resetWrongHistory);
 
       els.btnSummaryRetry.addEventListener('click', () => {
-        startTestSession(store.selectedScope);
+        startTestSession(store.selectedScope, { forceNewRandom: true });
       });
 
       els.btnSummaryHub.addEventListener('click', () => {
