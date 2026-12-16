@@ -3386,9 +3386,9 @@
         examModelBtn.innerHTML = `
           <div>
             <div class="text-sm font-extrabold text-violet-950 dark:text-violet-200">Modelo de examen</div>
-            <div class="text-[11px] text-violet-800/80 dark:text-violet-300/80">20 preguntas aleatorias · ${escapeHtml(subj.name)}</div>
+            <div class="text-[11px] text-violet-800/80 dark:text-violet-300/80">12 preguntas aleatorias · ${escapeHtml(subj.name)}</div>
           </div>
-          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white dark:bg-[#1C1C1E] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 shrink-0">20 preguntas</span>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white dark:bg-[#1C1C1E] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 shrink-0">12 preguntas</span>
         `;
         examModelBtn.addEventListener('click', startExamModelSession);
         els.fullTestContainer.appendChild(examModelBtn);
@@ -3398,11 +3398,11 @@
     function startExamModelSession() {
       const subj = getActiveSubject();
       const pool = store.questions.filter((q) => q.subjectId === subj.id && Array.isArray(q.options) && q.options.length === 4);
-      if (pool.length < 20) {
+      if (pool.length < 12) {
         showToast(`Solo hay ${pool.length} preguntas disponibles con 4 opciones.`, 'error');
         return;
       }
-      const selectedQuestions = shuffleArray(pool).slice(0, 20);
+      const selectedQuestions = shuffleArray(pool).slice(0, 12);
       const shuffledOptionsByQId = {};
       selectedQuestions.forEach((q) => {
         // Se barajan los objetos completos para que cada respuesta y explicación
@@ -3909,8 +3909,8 @@
         });
 
         if (store.session.isExamModel) {
-          if (correctInQuestion === 4) examGrade += 0.5;
-          else if (correctInQuestion === 3) examGrade += 0.3;
+          if (correctInQuestion === 4) examGrade += 0.25;
+          else if (correctInQuestion === 3) examGrade += 0.15;
         }
 
         if (wrongOptions.length > 0) {
@@ -3937,7 +3937,7 @@
         failedCount: failedItems.length,
         totalQuestions: store.session.questionIds.length,
         isExamModel: Boolean(store.session.isExamModel),
-        examGrade: Math.round(examGrade * 10) / 10,
+        examGrade: Math.round((examGrade / 3) * 100) / 100,
         failedItems,
         clearedWrongQuestions
       };
@@ -3984,7 +3984,7 @@
         : '';
 
       const examGradeBanner = summary.isExamModel
-        ? `<div class="rounded-2xl p-3.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 text-violet-950 dark:text-violet-200"><div class="text-[10px] font-extrabold uppercase tracking-wider">Nota del examen</div><div class="text-2xl font-black mt-0.5">${summary.examGrade.toFixed(1).replace('.', ',')}/10</div></div>`
+        ? `<div class="rounded-2xl p-3.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 text-violet-950 dark:text-violet-200"><div class="text-[10px] font-extrabold uppercase tracking-wider">Nota del examen</div><div class="text-2xl font-black mt-0.5">${summary.examGrade.toFixed(2).replace('.', ',')}/1</div></div>`
         : '';
 
       if (summary.failedItems.length === 0) {
