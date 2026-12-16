@@ -75,11 +75,30 @@
     .animate-card {
       animation: fadeSlideUp 0.22s ease-out;
     }
+
+    /* En iPhone se mantiene el ancho compacto actual; en tablets (iPad) se amplía,
+       y al girarlo en horizontal ocupa más ancho disponible con armonía */
+    .responsive-app-shell {
+      width: 100%;
+      max-width: 28rem; /* ~448px en iPhone */
+    }
+
+    @media (min-width: 768px) {
+      .responsive-app-shell {
+        max-width: 48rem; /* Tablet en vertical: más grande que en iPhone */
+      }
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) {
+      .responsive-app-shell {
+        max-width: 68rem; /* Tablet en horizontal: se agranda aún más aprovechando el giro */
+      }
+    }
   </style>
 </head>
 
 <body class="bg-[#F2F2F7] dark:bg-black text-[#1C1C1E] dark:text-[#F2F2F7] min-h-dvh flex flex-col selection:bg-blue-500 selection:text-white">
-  <div id="appShell" class="w-full max-w-md mx-auto flex-1 flex flex-col safe-top safe-bottom px-3.5 sm:px-4">
+  <div id="appShell" class="responsive-app-shell mx-auto flex-1 flex flex-col safe-top safe-bottom px-3.5 sm:px-4 md:px-6">
 
     <!-- Cabecera superior persistente -->
     <header class="sticky top-0 z-20 bg-[#F2F2F7]/90 dark:bg-black/85 backdrop-blur-xl py-2.5 flex items-center justify-between gap-2 border-b border-gray-200/70 dark:border-gray-800/80">
@@ -578,17 +597,23 @@
   <div id="installModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#1C1C1E] w-full max-w-sm rounded-3xl p-5 border border-gray-200/80 dark:border-gray-800 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-gray-900 dark:text-white">Usar como App en iPhone</h3>
+        <h3 class="text-base font-bold text-gray-900 dark:text-white">Abrir en Safari y usar en iPhone</h3>
         <button id="btnCloseInstall" type="button" class="text-xs font-semibold text-gray-500 dark:text-gray-400 px-2 py-1">
           Cerrar
         </button>
       </div>
-      <ol class="space-y-2.5 text-xs sm:text-sm text-gray-700 dark:text-gray-300 list-decimal list-inside leading-relaxed">
-        <li>Abre este archivo o enlace en <strong>Safari</strong> en tu iPhone.</li>
-        <li>Pulsa el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
-        <li>Desliza y selecciona <strong>Añadir a pantalla de inicio</strong>.</li>
-        <li>Pulsa <strong>Añadir</strong>: se abrirá a pantalla completa como una app.</li>
-      </ol>
+      <div class="space-y-2.5 text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="font-bold text-gray-900 dark:text-white">1. Si lo tienes en la app Archivos (.html):</p>
+        <ol class="space-y-1.5 list-decimal list-inside pl-1">
+          <li>Localiza el archivo <strong>.html</strong> en <strong>Archivos</strong> (mejor en <em>En mi iPhone</em>).</li>
+          <li>Mantén pulsado el archivo o abre el menú y toca <strong>Compartir</strong> (cuadrado con flecha hacia arriba).</li>
+          <li>Elige <strong>Safari</strong> (si no sale, desliza a la derecha y pulsa <strong>Más</strong>).</li>
+        </ol>
+        <p class="font-bold text-gray-900 dark:text-white pt-1">2. Para tenerlo como icono en el iPhone:</p>
+        <p class="pl-1">
+          Una vez abierto en <strong>Safari</strong> (o desde un enlace web), pulsa <strong>Compartir</strong> → <strong>Añadir a pantalla de inicio</strong>.
+        </p>
+      </div>
       <button
         id="btnGotItInstall"
         type="button"
