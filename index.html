@@ -2942,21 +2942,29 @@
 
         if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
           store.subjects = parsed.subjects;
+        } else {
+          store.subjects = structuredClone(DEFAULT_SUBJECTS);
         }
+
         if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
           store.questions = parsed.questions.map((q) => ({
             ...q,
             topic: normalizeTopicLabel(q.topic)
           }));
+        } else {
+          store.questions = structuredClone(DEFAULT_QUESTIONS);
         }
+
         if (Array.isArray(parsed.wrongQuestionIds)) {
           store.wrongQuestionIds = Array.from(new Set(parsed.wrongQuestionIds));
         }
         if (parsed.fullTestProgress && typeof parsed.fullTestProgress === 'object') {
           store.fullTestProgress = parsed.fullTestProgress;
         }
-        if (typeof parsed.activeSubjectId === 'string') {
+        if (typeof parsed.activeSubjectId === 'string' && store.subjects.some((s) => s.id === parsed.activeSubjectId)) {
           store.activeSubjectId = parsed.activeSubjectId;
+        } else {
+          store.activeSubjectId = store.subjects[0].id;
         }
         if (typeof parsed.selectedMode === 'string') {
           store.selectedMode = parsed.selectedMode;
@@ -2968,6 +2976,9 @@
         }
       } catch (err) {
         console.error('Error al cargar almacenamiento local:', err);
+        store.subjects = structuredClone(DEFAULT_SUBJECTS);
+        store.questions = structuredClone(DEFAULT_QUESTIONS);
+        store.activeSubjectId = DEFAULT_SUBJECTS[0].id;
       }
     }
 
@@ -3151,6 +3162,12 @@
        ===================================================================== */
     function renderSubjectsView() {
       if (!els.subjectsListContainer) return;
+      if (!Array.isArray(store.subjects) || store.subjects.length === 0) {
+        store.subjects = structuredClone(DEFAULT_SUBJECTS);
+      }
+      if (!Array.isArray(store.questions) || store.questions.length === 0) {
+        store.questions = structuredClone(DEFAULT_QUESTIONS);
+      }
       els.subjectsListContainer.innerHTML = '';
 
       store.subjects.forEach((subj) => {
@@ -3355,7 +3372,7 @@
       fullBtn.className = 'tap-bounce w-full text-left p-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-iosBtn flex items-center justify-between gap-3';
       fullBtn.innerHTML = `
         <div>
-          <div class="text-sm font-extrabold">Test Completo ${hasUnfinishedFullTest ? '· Nuevo aleatorio' : '· Aleatorio'}</div>
+          <div class="text-sm font-extrabold">Test Completo</div>
           <div class="text-[11px] text-blue-100">Bloques 1–7 + General de ${escapeHtml(subj.name)}</div>
         </div>
         <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/20 shrink-0">
@@ -3443,6 +3460,14 @@
       }
 
       const orderedPool = isFullTest ? shuffleArray(pool) : pool;
+      const shuffledOptionsByQId = {};
+
+      if (isFullTest) {
+        orderedPool.forEach((q) => {
+          shuffledOptionsByQId[q.id] = shuffleArray(q.options || []);
+        });
+      }
+
       const questionIds = orderedPool.map((q) => q.id);
 
       store.session = {
@@ -3450,6 +3475,7 @@
         currentIndex: 0,
         answersByQId: {},
         lockedByQId: {},
+        shuffledOptionsByQId,
         lastSummary: null
       };
 
@@ -3457,6 +3483,7 @@
         store.fullTestProgress[fullKey] = {
           completed: false,
           questionIds: questionIds.slice(),
+          shuffledOptionsByQId: structuredClone(shuffledOptionsByQId),
           currentIndex: 0,
           answeredIds: [],
           remainingIds: questionIds.slice(),
@@ -3469,9 +3496,25 @@
       navigateTo('question');
     }
 
+    function getQuestionOptions(q) {
+      if (!q || !Array.isArray(q.options)) return [];
+      const customList = store.session && store.session.shuffledOptionsByQId
+        ? store.session.shuffledOptionsByQId[q.id]
+        : null;
+      if (Array.isArray(customList) && customList.length === q.options.length) {
+        return customList;
+      }
+      return q.options;
+    }
+
     function getCurrentQuestion() {
       const qId = store.session.questionIds[store.session.currentIndex];
-      return store.questions.find((q) => q.id === qId) || null;
+      const q = store.questions.find((item) => item.id === qId) || null;
+      if (!q) return null;
+      return {
+        ...q,
+        options: getQuestionOptions(q)
+      };
     }
 
     function ensureQuestionAnswers(qId) {
