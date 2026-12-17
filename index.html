@@ -153,6 +153,77 @@
     </div>
 
     <!-- =================================================================== -->
+    <!-- VISTA 0: AÑOS DE LA CARRERA DE RRHH (3ER AÑO / 4º AÑO)             -->
+    <!-- =================================================================== -->
+    <section id="viewCareerYears" class="hidden flex-1 flex flex-col gap-3 pt-3 pb-2 animate-card">
+      <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/70 dark:border-gray-800/80 shadow-ios">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-full mb-1.5">
+          Grado en RRHH · Cursos
+        </span>
+        <h2 class="text-lg font-extrabold text-gray-900 dark:text-white leading-snug">
+          ¿Qué año de la carrera quieres consultar?
+        </h2>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+          Selecciona 3er Año o 4º Año para acceder a las asignaturas correspondientes.
+        </p>
+      </div>
+
+      <button
+        id="btnSelect3erAno"
+        type="button"
+        data-career-year="3er Año"
+        class="career-year-btn tap-bounce w-full text-left bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-950/60 dark:via-teal-950/50 dark:to-cyan-950/60 rounded-3xl p-4 border border-emerald-200 dark:border-emerald-800/80 shadow-ios flex items-center justify-between gap-3 hover:border-emerald-400 dark:hover:border-emerald-600"
+      >
+        <div class="space-y-1 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200">
+              Carpeta · 3er Año
+            </span>
+            <span id="count3erAnoBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 dark:bg-gray-900/60 text-emerald-800 dark:text-emerald-200">
+              1 asignatura
+            </span>
+          </div>
+          <h3 class="text-base font-extrabold text-emerald-950 dark:text-emerald-100">
+            3er Año
+          </h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+            Incluye Dirección y Gestión de RRHH y asignaturas de tercer curso.
+          </p>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-emerald-600 dark:bg-emerald-500 text-white inline-flex items-center justify-center shrink-0 shadow-md ring-4 ring-emerald-100 dark:ring-emerald-900/60 font-bold text-lg">
+          ›
+        </span>
+      </button>
+
+      <button
+        id="btnSelect4Ano"
+        type="button"
+        data-career-year="4º Año"
+        class="career-year-btn tap-bounce w-full text-left bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/70 dark:border-gray-800/80 shadow-ios flex items-center justify-between gap-3 hover:border-blue-400 dark:hover:border-blue-600"
+      >
+        <div class="space-y-1 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+              Carpeta · 4º Año
+            </span>
+            <span id="count4AnoBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+              0 asignaturas
+            </span>
+          </div>
+          <h3 class="text-base font-extrabold text-gray-900 dark:text-white">
+            4º Año
+          </h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+            Asignaturas de cuarto curso de RRHH.
+          </p>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-blue-600 dark:bg-blue-500 text-white inline-flex items-center justify-center shrink-0 shadow-md font-bold text-lg">
+          ›
+        </span>
+      </button>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- VISTA 1: MENÚ PRINCIPAL DE ASIGNATURAS                              -->
     <!-- =================================================================== -->
     <main id="viewSubjects" class="flex-1 flex flex-col gap-3 pt-3 pb-2 animate-card">
@@ -647,6 +718,7 @@
     const DEFAULT_SUBJECTS = [
       {
         id: 'rrhh',
+        year: '3er Año',
         name: 'Dirección y Gestión de RRHH',
         description: 'Bloque 1 (Tema 1), Bloque 2 (Tema 2), Bloque 3 (Tema 4), Bloque 4 (Tema 5), Bloque 5 (Tema 6), Bloque 6 (Tema 7), Bloque 7 (Exámenes DERH), General y Test Completo.'
       }
@@ -2890,7 +2962,9 @@
       wrongQuestionIds: [],
       fullTestProgress: {},
       activeSubjectId: 'rrhh',
-      currentView: 'subjects',
+      selectedCareerYear: '3er Año',
+      currentView: 'careerYears',
+      viewHistory: [],
       selectedMode: 'instant_on_error',
       selectedScope: 'Bloque 1',
       session: {
@@ -2908,6 +2982,7 @@
       const ids = [
         'btnHeaderBack', 'headerTitle', 'headerSubtitle', 'btnOpenManager', 'btnInstallGuide',
         'toastBanner', 'toastInner',
+        'viewCareerYears', 'btnSelect3erAno', 'btnSelect4Ano', 'count3erAnoBadge', 'count4AnoBadge',
         'viewSubjects', 'subjectsListContainer', 'btnQuickAddSubject',
         'viewSubjectHub', 'hubSubjectStats', 'hubSubjectName', 'hubSubjectDesc', 'btnEnterExamReview',
         'viewTestModes', 'wrongCountBadge', 'btnResetWrongHistory',
@@ -2936,9 +3011,15 @@
         const parsed = JSON.parse(raw);
 
         if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
-          store.subjects = parsed.subjects;
+          store.subjects = parsed.subjects.map((s) => ({
+            ...s,
+            year: s.year === '4º Año' ? '4º Año' : '3er Año'
+          }));
         } else {
           store.subjects = structuredClone(DEFAULT_SUBJECTS);
+        }
+        if (parsed.selectedCareerYear === '4º Año' || parsed.selectedCareerYear === '3er Año') {
+          store.selectedCareerYear = parsed.selectedCareerYear;
         }
 
         if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
@@ -2985,6 +3066,7 @@
           wrongQuestionIds: Array.from(new Set(store.wrongQuestionIds)),
           fullTestProgress: store.fullTestProgress,
           activeSubjectId: store.activeSubjectId,
+          selectedCareerYear: store.selectedCareerYear,
           selectedMode: store.selectedMode,
           selectedScope: store.selectedScope
         }));
@@ -3092,10 +3174,18 @@
       };
     }
 
-    function navigateTo(viewName) {
-      if (store.currentView === 'question' && viewName !== 'question' && viewName !== 'summary' && store.selectedScope === 'Test Completo') {
+    function navigateTo(viewName, options = {}) {
+      const { recordHistory = true } = options;
+      const prevView = store.currentView;
+      if (prevView === 'question' && viewName !== 'question' && viewName !== 'summary' && store.selectedScope === 'Test Completo') {
         syncFullTestProgressFromSession();
         saveStore();
+      }
+      if (recordHistory && prevView && prevView !== viewName) {
+        if (!Array.isArray(store.viewHistory)) store.viewHistory = [];
+        if (store.viewHistory[store.viewHistory.length - 1] !== prevView) {
+          store.viewHistory.push(prevView);
+        }
       }
       store.currentView = viewName;
       renderApp();
@@ -3103,17 +3193,31 @@
     }
 
     function handleBackButton() {
-      const v = store.currentView;
-      if (v === 'subjectHub') navigateTo('subjects');
-      else if (v === 'testModes') navigateTo('subjectHub');
-      else if (v === 'scopeSelect') navigateTo('testModes');
-      else if (v === 'question') navigateTo('scopeSelect');
-      else if (v === 'summary') navigateTo('subjectHub');
+      if (!Array.isArray(store.viewHistory) || store.viewHistory.length === 0) {
+        if (store.currentView !== 'careerYears') {
+          navigateTo('careerYears', { recordHistory: false });
+        }
+        return;
+      }
+      const previousView = store.viewHistory.pop();
+      navigateTo(previousView, { recordHistory: false });
+    }
+
+    function renderCareerYearsView() {
+      const count3 = store.subjects.filter((s) => (s.year || '3er Año') === '3er Año').length;
+      const count4 = store.subjects.filter((s) => s.year === '4º Año').length;
+      if (els.count3erAnoBadge) {
+        els.count3erAnoBadge.textContent = `${count3} ${count3 === 1 ? 'asignatura' : 'asignaturas'}`;
+      }
+      if (els.count4AnoBadge) {
+        els.count4AnoBadge.textContent = `${count4} ${count4 === 1 ? 'asignatura' : 'asignaturas'}`;
+      }
     }
 
     function renderApp() {
       const v = store.currentView;
 
+      els.viewCareerYears.classList.toggle('hidden', v !== 'careerYears');
       els.viewSubjects.classList.toggle('hidden', v !== 'subjects');
       els.viewSubjectHub.classList.toggle('hidden', v !== 'subjectHub');
       els.viewTestModes.classList.toggle('hidden', v !== 'testModes');
@@ -3121,13 +3225,19 @@
       els.viewQuestion.classList.toggle('hidden', v !== 'question');
       els.viewSummary.classList.toggle('hidden', v !== 'summary');
 
-      els.btnHeaderBack.classList.toggle('hidden', v === 'subjects');
+      const hasHistory = Array.isArray(store.viewHistory) && store.viewHistory.length > 0;
+      els.btnHeaderBack.classList.toggle('hidden', v === 'careerYears' || !hasHistory);
 
       const activeSubject = getActiveSubject();
 
-      if (v === 'subjects') {
-        els.headerTitle.textContent = 'Asignaturas · Test V/F';
-        els.headerSubtitle.textContent = `${store.subjects.length} ${store.subjects.length === 1 ? 'asignatura disponible' : 'asignaturas disponibles'}`;
+      if (v === 'careerYears') {
+        els.headerTitle.textContent = 'Grado RRHH · Cursos';
+        els.headerSubtitle.textContent = 'Elige entre 3er Año o 4º Año';
+        renderCareerYearsView();
+      } else if (v === 'subjects') {
+        const yearSubjects = store.subjects.filter((s) => (s.year || '3er Año') === store.selectedCareerYear);
+        els.headerTitle.textContent = `${store.selectedCareerYear} · Asignaturas`;
+        els.headerSubtitle.textContent = `${yearSubjects.length} ${yearSubjects.length === 1 ? 'asignatura disponible' : 'asignaturas disponibles'}`;
         renderSubjectsView();
       } else if (v === 'subjectHub') {
         els.headerTitle.textContent = activeSubject.name;
@@ -3165,7 +3275,18 @@
       }
       els.subjectsListContainer.innerHTML = '';
 
-      store.subjects.forEach((subj) => {
+      const filteredSubjects = store.subjects.filter((s) => (s.year || '3er Año') === store.selectedCareerYear);
+      if (!filteredSubjects.length) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 text-center border border-gray-200/70 dark:border-gray-800/80 shadow-ios space-y-1';
+        emptyCard.innerHTML = `
+          <p class="text-sm font-bold text-gray-900 dark:text-white">No hay asignaturas en ${escapeHtml(store.selectedCareerYear)} todavía</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Puedes crear una nueva asignatura desde el botón inferior o volver a elegir curso.</p>
+        `;
+        els.subjectsListContainer.appendChild(emptyCard);
+      }
+
+      filteredSubjects.forEach((subj) => {
         const qCount = store.questions.filter((q) => q.subjectId === subj.id).length;
         const wrongCount = store.questions.filter(
           (q) => q.subjectId === subj.id && store.wrongQuestionIds.includes(q.id)
@@ -4376,8 +4497,9 @@
       const id = `${slugBase}-${Date.now().toString(36).slice(-4)}`;
       store.subjects.push({
         id,
+        year: store.selectedCareerYear || '3er Año',
         name,
-        description: desc || `Asignatura ${name} configurada para test V/F.`
+        description: desc || `Asignatura ${name} (${store.selectedCareerYear || '3er Año'}) configurada para test V/F.`
       });
 
       els.inputNewSubjectName.value = '';
@@ -4400,6 +4522,15 @@
        ===================================================================== */
     function bindEvents() {
       els.btnHeaderBack.addEventListener('click', handleBackButton);
+
+      document.querySelectorAll('.career-year-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const year = btn.getAttribute('data-career-year') || '3er Año';
+          store.selectedCareerYear = year;
+          saveStore();
+          navigateTo('subjects');
+        });
+      });
 
       els.btnQuickAddSubject.addEventListener('click', () => {
         openManagerModal('subjects');
