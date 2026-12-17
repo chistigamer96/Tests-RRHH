@@ -76,14 +76,16 @@
       animation: fadeSlideUp 0.22s ease-out;
     }
 
+    /* En iPhone se mantiene el ancho compacto actual; en tablets (iPad) se amplía,
+       y al girarlo en horizontal ocupa más ancho disponible con armonía */
     .responsive-app-shell {
       width: 100%;
-      max-width: 28rem;
+      max-width: 28rem; /* ~448px en iPhone */
     }
 
     @media (orientation: landscape) {
       .responsive-app-shell {
-        width: 90%;
+        width: 90%; /* Encogimiento horizontal adicional de aprox. un 5% al girar en horizontal */
         max-width: 25.27rem;
       }
     }
@@ -91,13 +93,13 @@
     @media (min-width: 768px) {
       .responsive-app-shell {
         width: 100%;
-        max-width: 48rem;
+        max-width: 48rem; /* Tablet en vertical: más grande que en iPhone */
       }
     }
 
     @media (min-width: 768px) and (orientation: landscape) {
       .responsive-app-shell {
-        width: 90%;
+        width: 90%; /* Encogimiento horizontal adicional de aprox. un 5% en tablet apaisada */
         max-width: 61.37rem;
       }
     }
@@ -151,77 +153,6 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- VISTA 0: AÑOS DE LA CARRERA DE RRHH (3ER AÑO / 4º AÑO)             -->
-    <!-- =================================================================== -->
-    <section id="viewCareerYears" class="hidden flex-1 flex flex-col gap-3 pt-3 pb-2 animate-card">
-      <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/70 dark:border-gray-800/80 shadow-ios">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-full mb-1.5">
-          Grado en RRHH · Cursos
-        </span>
-        <h2 class="text-lg font-extrabold text-gray-900 dark:text-white leading-snug">
-          ¿Qué año de la carrera quieres consultar?
-        </h2>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-          Selecciona 3er Año o 4º Año para acceder a las asignaturas correspondientes.
-        </p>
-      </div>
-
-      <button
-        id="btnSelect3erAno"
-        type="button"
-        data-career-year="3er Año"
-        class="career-year-btn tap-bounce w-full text-left bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-950/60 dark:via-teal-950/50 dark:to-cyan-950/60 rounded-3xl p-4 border border-emerald-200 dark:border-emerald-800/80 shadow-ios flex items-center justify-between gap-3 hover:border-emerald-400 dark:hover:border-emerald-600"
-      >
-        <div class="space-y-1 min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200">
-              Carpeta · 3er Año
-            </span>
-            <span id="count3erAnoBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 dark:bg-gray-900/60 text-emerald-800 dark:text-emerald-200">
-              1 asignatura
-            </span>
-          </div>
-          <h3 class="text-base font-extrabold text-emerald-950 dark:text-emerald-100">
-            3er Año
-          </h3>
-          <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-            Incluye Dirección y Gestión de RRHH y asignaturas de tercer curso.
-          </p>
-        </div>
-        <span class="w-10 h-10 rounded-full bg-emerald-600 dark:bg-emerald-500 text-white inline-flex items-center justify-center shrink-0 shadow-md ring-4 ring-emerald-100 dark:ring-emerald-900/60 font-bold text-lg">
-          ›
-        </span>
-      </button>
-
-      <button
-        id="btnSelect4Ano"
-        type="button"
-        data-career-year="4º Año"
-        class="career-year-btn tap-bounce w-full text-left bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/70 dark:border-gray-800/80 shadow-ios flex items-center justify-between gap-3 hover:border-blue-400 dark:hover:border-blue-600"
-      >
-        <div class="space-y-1 min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
-              Carpeta · 4º Año
-            </span>
-            <span id="count4AnoBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
-              1 asignatura
-            </span>
-          </div>
-          <h3 class="text-base font-extrabold text-gray-900 dark:text-white">
-            4º Año
-          </h3>
-          <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-            Incluye Auditoría Sociolaboral y asignaturas de cuarto curso de RRHH.
-          </p>
-        </div>
-        <span class="w-10 h-10 rounded-full bg-blue-600 dark:bg-blue-500 text-white inline-flex items-center justify-center shrink-0 shadow-md font-bold text-lg">
-          ›
-        </span>
-      </button>
-    </section>
-
-    <!-- =================================================================== -->
     <!-- VISTA 1: MENÚ PRINCIPAL DE ASIGNATURAS                              -->
     <!-- =================================================================== -->
     <main id="viewSubjects" class="flex-1 flex flex-col gap-3 pt-3 pb-2 animate-card">
@@ -265,108 +196,39 @@
         <p id="hubSubjectDesc" class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed"></p>
       </div>
 
-      <!-- Contenido estándar para asignaturas sin estructura por Temas + Test Wuolah (ej. RRHH) -->
-      <div id="standardSubjectHubContent" class="flex flex-col gap-3">
-        <button
-          id="btnEnterExamReview"
-          type="button"
-          class="tap-bounce w-full text-left bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-3xl p-4 shadow-iosBtn flex items-center justify-between gap-3"
-        >
-          <div class="space-y-1">
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
-              Modo Estudio
-            </span>
-            <h3 class="text-base sm:text-lg font-extrabold leading-tight">Test de Repaso Examen</h3>
-            <p class="text-xs text-blue-100 leading-relaxed">
-              3 tipos de test (corrección inmediata al fallar, corrección al final o solo falladas) y selector por Bloques (Bloque 1–7 y General) o Test Completo.
+      <button
+        id="btnEnterExamReview"
+        type="button"
+        class="tap-bounce w-full text-left bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-3xl p-4 shadow-iosBtn flex items-center justify-between gap-3"
+      >
+        <div class="space-y-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
+            Modo Estudio
+          </span>
+          <h3 class="text-base sm:text-lg font-extrabold leading-tight">Test de Repaso Examen</h3>
+          <p class="text-xs text-blue-100 leading-relaxed">
+            3 tipos de test (corrección inmediata al fallar, corrección al final o solo falladas) y selector por Bloques (Bloque 1–6 y General) o Test Completo.
+          </p>
+        </div>
+        <span class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0 font-bold text-lg">
+          →
+        </span>
+      </button>
+
+      <div class="bg-white/75 dark:bg-[#1C1C1E]/70 rounded-3xl p-4 border border-dashed border-gray-300 dark:border-gray-700">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              Próximas secciones de la asignatura
+            </h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              Esquemas de temario, casos prácticos o glosario de RRHH listos para incorporar más adelante.
             </p>
           </div>
-          <span class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0 font-bold text-lg">
-            →
-          </span>
-        </button>
-
-        <div class="bg-white/75 dark:bg-[#1C1C1E]/70 rounded-3xl p-4 border border-dashed border-gray-300 dark:border-gray-700">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                Próximas secciones de la asignatura
-              </h3>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Esquemas de temario, casos prácticos o glosario de RRHH listos para incorporar más adelante.
-              </p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 shrink-0">
-              Pronto
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Contenido para asignaturas divididas en Tema 1..5 y carpeta Test Wuolah (ej. Auditoría Sociolaboral) -->
-      <div id="auditSubjectHubContent" class="hidden flex flex-col gap-2.5">
-        <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-3.5 border border-gray-200/70 dark:border-gray-800/80 shadow-ios space-y-2.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-gray-400 px-1">
-            Temario de la asignatura
-          </div>
-          <div id="auditThemesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-        </div>
-
-        <!-- Botón Test Wuolah con icono de carpeta que lleva a la pestaña/vista de Bloque 1..Bloque 10 -->
-        <button
-          id="btnOpenWuolahFolder"
-          type="button"
-          class="tap-bounce w-full text-left bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 dark:from-amber-950/50 dark:via-orange-950/40 dark:to-yellow-950/40 rounded-3xl p-4 border border-amber-200 dark:border-amber-800/80 shadow-ios flex items-center justify-between gap-3 hover:border-amber-400 dark:hover:border-amber-600"
-        >
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-11 h-11 rounded-2xl bg-amber-500/15 dark:bg-amber-400/15 text-amber-700 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/70 inline-flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h3.586c.464 0 .909.184 1.237.512l1.236 1.236c.14.14.33.22.529.22H18.25A2.75 2.75 0 0 1 21 8.718V17.25A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Z" />
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 dark:bg-amber-900/70 text-amber-800 dark:text-amber-200 px-2 py-0.5 rounded-full mb-0.5">
-                Carpeta · 10 Bloques
-              </span>
-              <h3 class="text-base font-extrabold text-amber-950 dark:text-amber-100 leading-tight">
-                Test Wuolah
-              </h3>
-              <p class="text-xs text-gray-600 dark:text-gray-300 leading-snug mt-0.5">
-                Abre la pestaña con Bloque 1, Bloque 2, Bloque 3… hasta Bloque 10.
-              </p>
-            </div>
-          </div>
-          <span class="text-amber-700 dark:text-amber-300 font-bold text-lg shrink-0">›</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VISTA 2B: PESTAÑA / VISTA CARPETA TEST WUOLAH (BLOQUE 1 - BLOQUE 10) -->
-    <!-- =================================================================== -->
-    <section id="viewWuolahBlocks" class="hidden flex-1 flex flex-col gap-3 pt-3 pb-2 animate-card">
-      <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/70 dark:border-gray-800/80 shadow-ios">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 rounded-full">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h3.586c.464 0 .909.184 1.237.512l1.236 1.236c.14.14.33.22.529.22H18.25A2.75 2.75 0 0 1 21 8.718V17.25A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Z" />
-            </svg>
-            Test Wuolah · Auditoría Sociolaboral
-          </span>
-          <span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
-            10 bloques
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 shrink-0">
+            Pronto
           </span>
         </div>
-        <h2 class="text-lg font-extrabold text-gray-900 dark:text-white leading-snug">
-          Selecciona un bloque de Test Wuolah
-        </h2>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-          Elige desde Bloque 1 hasta Bloque 10 para practicar.
-        </p>
-      </div>
-
-      <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-3.5 border border-gray-200/70 dark:border-gray-800/80 shadow-ios">
-        <div id="wuolahBlocksGrid" class="grid grid-cols-2 gap-2"></div>
       </div>
     </section>
 
@@ -375,12 +237,12 @@
     <!-- =================================================================== -->
     <section id="viewTestModes" class="hidden flex-1 flex flex-col gap-3 pt-3 pb-2 animate-card">
       <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/70 dark:border-gray-800/80 shadow-ios">
-        <span id="testModesPill" class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-full mb-1">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-full mb-1">
           Test de Repaso Examen
         </span>
         <h2 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Elige el tipo de test</h2>
-        <p id="testModesSubtitle" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-          Después podrás elegir un bloque (Bloque 1–7 o General) o la opción diferenciada Test Completo.
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+          Después podrás elegir un bloque (Bloque 1–6 o General) o la opción diferenciada Test Completo.
         </p>
       </div>
 
@@ -456,7 +318,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VISTA 4: SELECTOR DE ALCANCE (BLOQUES 1-7 + GENERAL / TEST COMPLETO) -->
+    <!-- VISTA 4: SELECTOR DE ALCANCE (BLOQUES 1-6 + GENERAL / TEST COMPLETO) -->
     <!-- =================================================================== -->
     <section id="viewScopeSelect" class="hidden flex-1 flex flex-col gap-3 pt-3 pb-2 animate-card">
       <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 border border-gray-200/70 dark:border-gray-800/80 shadow-ios">
@@ -465,7 +327,7 @@
         </span>
         <h2 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Elige qué quieres practicar</h2>
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-          Selecciona un bloque (Bloque 1 al Bloque 7 o General) o pulsa en Test Completo para incluir todas las preguntas.
+          Selecciona un bloque (Bloque 1 al Bloque 6 o General) o pulsa en Test Completo para incluir todas las preguntas.
         </p>
       </div>
 
@@ -553,7 +415,7 @@
           type="button"
           class="tap-bounce w-full py-3 px-3.5 rounded-2xl font-bold text-xs sm:text-sm bg-white dark:bg-[#1C1C1E] text-gray-800 dark:text-gray-100 border border-gray-200/80 dark:border-gray-800"
         >
-          Volver a la asignatura
+          Volver a RRHH
         </button>
       </div>
     </section>
@@ -651,7 +513,7 @@
 
             <div class="bg-white dark:bg-[#1C1C1E] rounded-2xl p-3 border border-gray-200/80 dark:border-gray-800">
               <label for="formTopicSelect" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
-                Bloque / Tema
+                Bloque / Apartado
               </label>
               <select
                 id="formTopicSelect"
@@ -664,21 +526,6 @@
                 <option value="Bloque 5">Bloque 5 (Tema 6)</option>
                 <option value="Bloque 6">Bloque 6 (Tema 7)</option>
                 <option value="Bloque 7">Bloque 7 (Exámenes DERH)</option>
-                <option value="Tema 1">Tema 1</option>
-                <option value="Tema 2">Tema 2</option>
-                <option value="Tema 3">Tema 3</option>
-                <option value="Tema 4">Tema 4</option>
-                <option value="Tema 5">Tema 5</option>
-                <option value="Wuolah · Bloque 1">Wuolah · Bloque 1</option>
-                <option value="Wuolah · Bloque 2">Wuolah · Bloque 2</option>
-                <option value="Wuolah · Bloque 3">Wuolah · Bloque 3</option>
-                <option value="Wuolah · Bloque 4">Wuolah · Bloque 4</option>
-                <option value="Wuolah · Bloque 5">Wuolah · Bloque 5</option>
-                <option value="Wuolah · Bloque 6">Wuolah · Bloque 6</option>
-                <option value="Wuolah · Bloque 7">Wuolah · Bloque 7</option>
-                <option value="Wuolah · Bloque 8">Wuolah · Bloque 8</option>
-                <option value="Wuolah · Bloque 9">Wuolah · Bloque 9</option>
-                <option value="Wuolah · Bloque 10">Wuolah · Bloque 10</option>
                 <option value="General">General</option>
               </select>
             </div>
@@ -783,9 +630,9 @@
 
   <script>
     /* =====================================================================
-       CONFIGURACIÓN, ASIGNATURAS, TEMAS, BLOQUES WUOLAH Y DATOS EXACTOS
+       CONFIGURACIÓN, BLOQUES (1-7 + GENERAL) Y DATOS EXACTOS
        ===================================================================== */
-    const STORAGE_KEY = 'vf_iphone_subjects_app_v8';
+    const STORAGE_KEY = 'vf_iphone_subjects_app_v7';
 
     const BLOCKS_LIST = [
       'Bloque 1',
@@ -797,34 +644,13 @@
       'Bloque 7'
     ];
 
-    const AUDIT_THEMES_LIST = [
-      'Tema 1',
-      'Tema 2',
-      'Tema 3',
-      'Tema 4',
-      'Tema 5'
-    ];
-
-    const WUOLAH_BLOCKS_LIST = Array.from({ length: 10 }, (_, i) => `Bloque ${i + 1}`);
-
     const DEFAULT_SUBJECTS = [
       {
         id: 'rrhh',
-        year: '3er Año',
         name: 'Dirección y Gestión de RRHH',
         description: 'Bloque 1 (Tema 1), Bloque 2 (Tema 2), Bloque 3 (Tema 4), Bloque 4 (Tema 5), Bloque 5 (Tema 6), Bloque 6 (Tema 7), Bloque 7 (Exámenes DERH), General y Test Completo.'
-      },
-      {
-        id: 'auditoria-sociolaboral',
-        year: '4º Año',
-        name: 'Auditoría Sociolaboral',
-        description: 'Dividida en Tema 1, Tema 2, Tema 3, Tema 4, Tema 5 y carpeta Test Wuolah (Bloque 1 a Bloque 10).'
       }
     ];
-
-    function isAuditSubject(subject) {
-      return Boolean(subject && subject.id === 'auditoria-sociolaboral');
-    }
 
     function normalizeTopicLabel(topic) {
       const mapping = {
@@ -834,6 +660,7 @@
         'Tema 5': 'Bloque 4',
         'Tema 6': 'Bloque 5',
         'Tema 7': 'Bloque 6',
+        'Bloque 7': 'Bloque 7',
         'Exámenes DERH': 'Bloque 7',
         'Bloque 1': 'Bloque 1',
         'Bloque 2': 'Bloque 2',
@@ -841,20 +668,9 @@
         'Bloque 4': 'Bloque 4',
         'Bloque 5': 'Bloque 5',
         'Bloque 6': 'Bloque 6',
-        'Bloque 7': 'Bloque 7',
         'General': 'General'
       };
       return mapping[topic] || 'General';
-    }
-
-    function normalizeTopicForSubject(topic, subjectId) {
-      if (subjectId === 'auditoria-sociolaboral') {
-        if (AUDIT_THEMES_LIST.includes(topic)) return topic;
-        const cleanWuolah = String(topic || '').replace(/^Wuolah\s*·\s*/i, '').trim();
-        if (WUOLAH_BLOCKS_LIST.includes(cleanWuolah)) return `Wuolah · ${cleanWuolah}`;
-        return AUDIT_THEMES_LIST.includes(String(topic || '').trim()) ? String(topic).trim() : 'Tema 1';
-      }
-      return normalizeTopicLabel(topic);
     }
 
     const RAW_QUESTIONS = [
@@ -2049,7 +1865,7 @@
         topic: 'Tema 6',
         enunciado: '10.- Indique si son verdaderas o falsas las siguientes afirmaciones:',
         options: [
-          { text: 'El efecto halo consiste en generalizar la valoración de un factor a todos los aspectos.', answer: 'V', explanation: 'Tema 6 (pág. 160-161): generaliza un factor al resto de la evaluación.' },
+          { text: 'El efecto halo consiste en generalizar la valoración de un factor al resto de aspectos.', answer: 'V', explanation: 'Tema 6 (pág. 160-161): generaliza un factor al resto de la evaluación.' },
           { text: 'La tendencia central lleva al evaluador a utilizar principalmente los valores intermedios.', answer: 'V', explanation: 'Tema 6 (pág. 160-161): concentra puntuaciones en el punto medio.' },
           { text: 'El efecto Pigmalión se produce cuando se evalúa comparando a una persona con otra.', answer: 'F', explanation: 'Tema 6 (pág. 160-161): el efecto Pigmalión se refiere al impacto de las expectativas en el rendimiento.' },
           { text: 'La generosidad o severidad implica concentrar las puntuaciones en los extremos de la escala.', answer: 'V', explanation: 'Tema 6 (pág. 160-161): inclinación hacia los extremos alto o bajo de la escala.' }
@@ -2170,4 +1986,2496 @@
         enunciado: '20.- Indique si son verdaderas o falsas las siguientes afirmaciones sobre la evaluación de conductas:',
         options: [
           { text: 'Las conductas ofrecen indicadores directamente observables y familiares para los evaluadores.', answer: 'V', explanation: 'Tema 6 (pág. 156-157): conductas observables en el puesto.' },
-          { text: 'Un aspecto negativo de evaluar conductas es que carecen de toda subjetividad.', answer: 'F', explanation: 'Tema 6 (pág. 156-157): reducir la subjetividad es ventaja, y nunca se elimina totalmente
+          { text: 'Un aspecto negativo de evaluar conductas es que carecen de toda subjetividad.', answer: 'F', explanation: 'Tema 6 (pág. 156-157): reducir la subjetividad es ventaja, y nunca se elimina totalmente.' },
+          { text: '"Obedece instrucciones" y "asiste regularmente" son ejemplos de conductas.', answer: 'V', explanation: 'Tema 6 (pág. 156-157): ejemplos de conductas observables.' },
+          { text: 'Este método fija un marco de referencia común para todos los evaluadores.', answer: 'V', explanation: 'Tema 6 (pág. 156-157): homogeneiza la observación.' }
+        ]
+      },
+      {
+        id: 'rrhh-t6-21',
+        subjectId: 'rrhh',
+        topic: 'Tema 6',
+        enunciado: '21.- Indique si son verdaderas o falsas las siguientes afirmaciones sobre la evaluación de resultados:',
+        options: [
+          { text: 'Los criterios de resultados son claros, constatables y eliminan la subjetividad.', answer: 'V', explanation: 'Tema 6 (pág. 157-158): según la clave del test del Tema 6, se marca V en esta afirmación.' },
+          { text: 'Una ventaja de este método es que permite conocer fácilmente los "porqués" de los resultados obtenidos.', answer: 'F', explanation: 'Tema 6 (pág. 157-158): el resultado no muestra por sí solo las causas.' },
+          { text: 'Las ventas y los niveles de producción son ejemplos de medidas de resultados.', answer: 'V', explanation: 'Tema 6 (pág. 157-158): medidas cuantitativas de resultados.' },
+          { text: 'Los criterios cuantitativos presentan mayores dificultades en actividades administrativas o de dirección.', answer: 'V', explanation: 'Tema 6 (pág. 157-158): más difíciles de aislar en puestos administrativos o directivos.' }
+        ]
+      },
+      {
+        id: 'rrhh-t6-22',
+        subjectId: 'rrhh',
+        topic: 'Tema 6',
+        enunciado: '22.- Indique si son verdaderas o falsas las siguientes afirmaciones sobre quién debe evaluar:',
+        options: [
+          { text: 'El feedback 360 grados implica que varias personas (jefes, compañeros, clientes) realizan la valoración.', answer: 'V', explanation: 'Tema 6 (pág. 158-159): múltiples fuentes del entorno laboral.' },
+          { text: 'Solo el jefe directo está capacitado para observar la conducta y el rendimiento de un trabajador.', answer: 'F', explanation: 'Tema 6 (pág. 158-159): también compañeros, clientes, subordinados o el propio evaluado.' },
+          { text: 'Para que un evaluador sea adecuado, debe conocer las metas y objetivos del puesto.', answer: 'V', explanation: 'Tema 6 (pág. 158-159): conocimiento de metas y objetivos del puesto.' },
+          { text: 'La autoevaluación es una de las opciones posibles dentro del proceso.', answer: 'V', explanation: 'Tema 6 (pág. 158-159): autoevaluación como modalidad válida.' }
+        ]
+      },
+      {
+        id: 'rrhh-t6-23',
+        subjectId: 'rrhh',
+        topic: 'Tema 6',
+        enunciado: '23.- Indique si son verdaderas o falsas las siguientes afirmaciones sobre la entrevista de evaluación:',
+        options: [
+          { text: 'Su objetivo es comunicar los resultados obtenidos al trabajador evaluado.', answer: 'V', explanation: 'Tema 6 (pág. 160): comunicar resultados del desempeño.' },
+          { text: 'En la entrevista se deben analizar las causas que afectan al desempeño del empleado.', answer: 'V', explanation: 'Tema 6 (pág. 160): analizar causas y factores del desempeño.' },
+          { text: 'No es necesario proponer acciones de mejora o motivadoras durante la reunión.', answer: 'F', explanation: 'Tema 6 (pág. 160): deben proponerse y acordarse acciones de mejora.' },
+          { text: 'Una de sus fases principales es la preparación previa y la obtención de información.', answer: 'V', explanation: 'Tema 6 (pág. 160): preparación previa y recogida de información.' }
+        ]
+      },
+      {
+        id: 'rrhh-t6-24',
+        subjectId: 'rrhh',
+        topic: 'Tema 6',
+        enunciado: '24.- Indique si son verdaderas o falsas las siguientes afirmaciones sobre los errores en la valoración:',
+        options: [
+          { text: 'El "efecto de halo" es la tendencia a generalizar la evaluación de un factor a todos los aspectos del desempeño.', answer: 'V', explanation: 'Tema 6 (pág. 160-161): generaliza un factor a todos los aspectos.' },
+          { text: 'La "tendencia central" consiste en evaluar a todos los trabajadores en la parte más alta de la escala.', answer: 'F', explanation: 'Tema 6 (pág. 160-161): concentra valoraciones en el centro de la escala.' },
+          { text: 'El error de "semejanza" ocurre cuando el evaluador favorece a personas que percibe como similares a él.', answer: 'V', explanation: 'Tema 6 (pág. 160-161): favorece a quienes percibe similares.' },
+          { text: 'La "primera impresión" puede llevar a ignorar información posterior que contradiga ese juicio inicial.', answer: 'V', explanation: 'Tema 6 (pág. 160-161): sesga la valoración posterior a partir de la impresión inicial.' }
+        ]
+      },
+
+      // ==================== BLOQUE 6 = TEMA 7 (24 PREGUNTAS · 4 AFIRMACIONES C/U) ====================
+      {
+        id: 'rrhh-t7-1',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '1.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'La compensación total incluye únicamente elementos monetarios.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): incluye elementos monetarios, en especie/beneficios y no financieros/intangibles.' },
+          { text: 'El salario es un concepto más restringido que la compensación.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): la compensación es más amplia que el salario.' },
+          { text: 'El teletrabajo puede considerarse una compensación intangible.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): compensación no financiera o intangible.' },
+          { text: 'Los seguros médicos pueden formar parte de la compensación total.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): integran los beneficios de la compensación total.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-2',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '2.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Uno de los objetivos de un sistema retributivo es retener a los buenos empleados.', answer: 'V', explanation: 'Tema 7 (pág. 185): atraer, motivar y retener personal valioso.' },
+          { text: 'Un sistema retributivo deficiente favorece la disminución de la rotación laboral.', answer: 'F', explanation: 'Tema 7 (pág. 185): puede incrementar la rotación indeseada.' },
+          { text: 'Un sistema retributivo adecuado mejora la productividad.', answer: 'V', explanation: 'Tema 7 (pág. 185): apoya la motivación y el rendimiento.' },
+          { text: 'La retribución no tiene influencia sobre el clima laboral.', answer: 'F', explanation: 'Tema 7 (pág. 185): la percepción de equidad salarial influye en el clima laboral.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-3',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '3.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'La equidad interna compara las retribuciones de la empresa con las del mercado.', answer: 'F', explanation: 'Tema 7 (pág. 185-188): comparar con el mercado es competitividad/equidad externa.' },
+          { text: 'La equidad externa compara los salarios de la empresa con los salarios de otras empresas.', answer: 'V', explanation: 'Tema 7 (pág. 185-188): compara con el mercado externo de referencia.' },
+          { text: 'La percepción de equidad influye en la motivación de los trabajadores.', answer: 'V', explanation: 'Tema 7 (pág. 185-188): influye en motivación y compromiso.' },
+          { text: 'La equidad interna se basa en la estructura retributiva de la organización.', answer: 'V', explanation: 'Tema 7 (pág. 185-188): basada en valoración de puestos y estructura salarial interna.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-4',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '4.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'La equidad interna organizacional se calcula dividiendo el salario mayor entre el salario menor.', answer: 'V', explanation: 'Tema 7 (pág. 185-188): cociente entre salario máximo y mínimo.' },
+          { text: 'Cuanto mayor sea el abanico salarial, menor será la diferencia entre salarios.', answer: 'F', explanation: 'Tema 7 (pág. 185-188): mayor abanico implica mayor amplitud/diferencia salarial.' },
+          { text: 'La equidad interna individual se refiere a la percepción que tiene el empleado al compararse con otros trabajadores.', answer: 'V', explanation: 'Tema 7 (pág. 185-188): posición relativa frente a la estructura/línea de regresión interna.' },
+          { text: 'El abanico salarial mide la competitividad externa.', answer: 'F', explanation: 'Tema 7 (pág. 185-188): mide dispersión salarial interna, no competitividad externa.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-5',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '5.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Si la equidad interna es igual a cero existe equidad interna.', answer: 'V', explanation: 'Tema 7 (pág. 186-188): salario real igual al salario de regresión.' },
+          { text: 'Si la equidad interna es positiva, el salario real es superior al salario de regresión.', answer: 'V', explanation: 'Tema 7 (pág. 186-188): desviación > 0 indica salario real por encima de la regresión.' },
+          { text: 'Si la equidad interna es negativa, el salario real es superior al salario de regresión.', answer: 'F', explanation: 'Tema 7 (pág. 186-188): desviación < 0 indica salario real por debajo de la regresión.' },
+          { text: 'Cuanto más próximo esté el salario real al salario de regresión, mayor será la equidad interna.', answer: 'V', explanation: 'Tema 7 (pág. 186-188): menor diferencia respecto a la línea de regresión.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-6',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '6.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'La competitividad externa compara el salario real con el salario medio de mercado.', answer: 'V', explanation: 'Tema 7 (pág. 188-191): compara salario interno con referencia de mercado.' },
+          { text: 'Una competitividad externa del +15% indica que el salario de la empresa es superior al salario medio de mercado.', answer: 'V', explanation: 'Tema 7 (pág. 188-191): porcentaje positivo indica retribución superior a la media de mercado.' },
+          { text: 'Habitualmente se considera aceptable un margen de ±10% respecto al mercado.', answer: 'V', explanation: 'Tema 7 (pág. 188-191): margen habitual de referencia en torno al mercado.' },
+          { text: 'Si un salario está muy por debajo del mercado nunca es necesario corregirlo.', answer: 'F', explanation: 'Tema 7 (pág. 188-191): desviaciones acusadas a la baja pueden afectar a la atracción y retención.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-7',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '7.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Una estructura salarial rígida asigna una única retribución a cada puesto de trabajo.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): retribución única o cerrada por puesto/grado.' },
+          { text: 'En una estructura rígida se tienen en cuenta el rendimiento y la antigüedad del trabajador.', answer: 'F', explanation: 'Tema 7 (pág. 192-199): no contempla recorridos variables por rendimiento dentro del nivel.' },
+          { text: 'Las estructuras rígidas suelen ser poco motivantes.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): menor capacidad de incentivo individual.' },
+          { text: 'En una estructura rígida por grados se establece un salario para cada categoría.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): salario asignado por grado o categoría.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-8',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '8.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Una estructura salarial flexible permite valorar tanto el puesto como a la persona.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): pondera puesto y desempeño/contribución.' },
+          { text: 'En una estructura flexible no existe solapamiento entre niveles.', answer: 'F', explanation: 'Tema 7 (pág. 192-199): suele existir solapamiento entre bandas o niveles.' },
+          { text: 'Una estructura flexible suele resultar más motivante para los trabajadores.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): permite progresión retributiva por mérito o desempeño.' },
+          { text: 'El broadbanding consiste en tener pocos niveles salariales y bandas amplias.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): pocos niveles y bandas salariales amplias.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-9',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '9.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'La amplitud es la diferencia entre el salario máximo y el salario mínimo de un nivel.', answer: 'V', explanation: 'Tema 7 (pág. 192-199 y 207): salario máximo menos salario mínimo del nivel.' },
+          { text: 'La anchura es la diferencia entre la puntuación máxima y mínima de un nivel.', answer: 'V', explanation: 'Tema 7 (pág. 192-199 y 207): diferencia en puntos de valoración del nivel.' },
+          { text: 'Un tramo es una subdivisión dentro de un nivel salarial.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): subdivisión dentro de un nivel.' },
+          { text: 'El solapamiento implica que un trabajador de un nivel inferior nunca puede cobrar más que uno de un nivel superior.', answer: 'F', explanation: 'Tema 7 (pág. 192-199): con solapamiento, un salario alto de un nivel inferior puede superar a uno bajo del nivel superior.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-10',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '10.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'El salario base forma parte de la retribución fija.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): componente fijo regular.' },
+          { text: 'Las primas suelen asociarse a producción, calidad o costes.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): incentivos ligados a producción, calidad o costes.' },
+          { text: 'Los planes de opciones sobre acciones forman parte de la retribución variable a largo plazo.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): retribución variable a largo plazo.' },
+          { text: 'La retribución en especie diferida incluye ejemplos como los planes de pensiones y los seguros de vida.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): planes de pensiones y seguros de vida.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-11',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '11.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Una empresa puede presentar equidad interna y, simultáneamente, carecer de equidad externa.', answer: 'V', explanation: 'Tema 7 (pág. 185-191): coherencia interna sin alineación con el mercado.' },
+          { text: 'Si la equidad interna es positiva, necesariamente debe reducirse el salario del trabajador.', answer: 'F', explanation: 'Tema 7 (pág. 186-188): no exige obligatoriamente recortar salarios.' },
+          { text: 'La línea de regresión utilizada para calcular la equidad interna se construye a partir de salarios de mercado.', answer: 'F', explanation: 'Tema 7 (pág. 186-188): se construye con datos internos de la organización.' },
+          { text: 'Cuanto mayor sea el ajuste entre salarios reales y salarios de regresión, mayor será la equidad interna.', answer: 'V', explanation: 'Tema 7 (pág. 186-188): menor dispersión respecto a la regresión.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-12',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '12.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'En una estructura salarial flexible puede ocurrir que un trabajador de un nivel inferior cobre más que otro de un nivel superior.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): posible por el solapamiento entre bandas.' },
+          { text: 'El solapamiento entre niveles elimina completamente las posibilidades de promoción salarial.', answer: 'F', explanation: 'Tema 7 (pág. 192-199): promocionar sigue ampliando el rango salarial.' },
+          { text: 'El broadbanding permite desarrollar la carrera profesional sin necesidad de cambiar continuamente de nivel salarial.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): bandas amplias con menos niveles.' },
+          { text: 'La amplitud y la anchura de todos los niveles salariales deben ser necesariamente iguales.', answer: 'F', explanation: 'Tema 7 (pág. 192-199 y 207): pueden variar entre niveles.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-13',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '13.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Toda compensación extrínseca es necesariamente financiera.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): incluye elementos financieros y no financieros.' },
+          { text: 'La retribución en especie diferida tiene valor económico aunque no se perciba inmediatamente.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): genera prestaciones o derechos económicos diferidos.' },
+          { text: 'Los planes de pensiones forman parte de la retribución variable a largo plazo.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): se encuadran como retribución en especie diferida.' },
+          { text: 'Un seguro de vida proporcionado por la empresa constituye una compensación extrínseca financiera en especie diferida.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): prestación extrínseca diferida con valor económico.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-14',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '14.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Una empresa con muchos niveles salariales suele reflejar una estructura más jerarquizada.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): más niveles suele asociarse a mayor jerarquización.' },
+          { text: 'El abanico salarial y la equidad interna organizacional hacen referencia al mismo concepto.', answer: 'F', explanation: 'Tema 7 (pág. 185-188): el abanico mide dispersión entre máximo y mínimo; la equidad interna analiza la coherencia salarial interna.' },
+          { text: 'Un aumento de la amplitud de un nivel salarial suele incrementar las posibilidades de recorrido salarial dentro de dicho nivel.', answer: 'V', explanation: 'Tema 7 (pág. 192-199 y 207): mayor margen entre mínimo y máximo salarial del nivel.' },
+          { text: 'La anchura de un nivel se calcula como la diferencia entre el salario máximo y el salario mínimo del nivel.', answer: 'F', explanation: 'Tema 7 (pág. 192-199 y 207): la diferencia entre salario máximo y mínimo es la amplitud; la anchura es en puntos.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-15',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '15.- Indique si son verdaderas o falsas las siguientes afirmaciones sobre el concepto de compensación:',
+        options: [
+          { text: 'La compensación incluye elementos tangibles (euros) e intangibles (horario flexible).', answer: 'V', explanation: 'Tema 7 (pág. 183-184): elementos tangibles e intangibles.' },
+          { text: 'El concepto de salario es más amplio que el de compensación porque el salario incluye beneficios sociales.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): la compensación es más amplia que el salario.' },
+          { text: 'Tradicionalmente, la compensación se refería exclusivamente a la remuneración económica.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): enfoque tradicional centrado en lo económico.' },
+          { text: 'La política de compensación debe ser coherente con la misión y estrategia de la organización.', answer: 'V', explanation: 'Tema 7 (pág. 183-185): coherencia estratégica con misión y estrategia.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-16',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '16.- Sobre los objetivos y efectos de los sistemas de retribución:',
+        options: [
+          { text: 'Uno de los objetivos es administrar los sueldos de conformidad con la normativa legal.', answer: 'V', explanation: 'Tema 7 (pág. 185): cumplimiento legal y normativo.' },
+          { text: 'Un sistema de retribuciones idóneo es aquel que aumenta la rotación de personal para renovar la plantilla.', answer: 'F', explanation: 'Tema 7 (pág. 185): busca retener a los buenos empleados.' },
+          { text: 'La retribución influye en el rendimiento y en el compromiso del empleado con la organización.', answer: 'V', explanation: 'Tema 7 (pág. 185): influye en rendimiento y compromiso.' },
+          { text: 'Atraer posibles candidatos es un objetivo clave de cualquier sistema de retribución.', answer: 'V', explanation: 'Tema 7 (pág. 185): atracción de talento.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-17',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '17.- Sobre la equidad en las políticas salariales:',
+        options: [
+          { text: 'La equidad interna se refiere a comparar mi salario con trabajadores de otras empresas que hacen funciones similares.', answer: 'F', explanation: 'Tema 7 (pág. 185-188): comparar con otras empresas es equidad externa.' },
+          { text: 'La equidad externa permite apreciar la relación entre las remuneraciones de la empresa y las del mercado.', answer: 'V', explanation: 'Tema 7 (pág. 185-191): relación salarial con el mercado.' },
+          { text: 'La percepción de equidad influye positivamente en la motivación y el esfuerzo del personal.', answer: 'V', explanation: 'Tema 7 (pág. 185-188): impulsa motivación y esfuerzo.' },
+          { text: 'La equidad interna se basa en la estructura retributiva y la valoración de puestos de la propia organización.', answer: 'V', explanation: 'Tema 7 (pág. 185-188): basada en valoración de puestos y estructura interna.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-18',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '18.- Respecto al análisis estadístico de la equidad interna:',
+        options: [
+          { text: 'Si el resultado del cálculo de equidad interna es mayor que cero (>0), el trabajador cobra más de lo que debería según la valoración.', answer: 'V', explanation: 'Tema 7 (pág. 186-188): salario real por encima de la línea de regresión.' },
+          { text: 'Existe equidad interna total cuando el salario real coincide exactamente con el salario de la línea de regresión.', answer: 'V', explanation: 'Tema 7 (pág. 186-188): desviación nula respecto a la regresión.' },
+          { text: 'La línea de regresión en un análisis de equidad interna se refiere a los datos de las empresas de la competencia.', answer: 'F', explanation: 'Tema 7 (pág. 186-188): se calcula con datos internos de la empresa.' },
+          { text: 'Si la equidad interna es menor que cero (<0), la solución recomendada suele ser congelar el salario.', answer: 'F', explanation: 'Tema 7 (pág. 186-188): cuando está por debajo se suele revisar o ajustar según política.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-19',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '19.- Sobre los tipos de estructuras salariales:',
+        options: [
+          { text: 'En las organizaciones rígidas, se establece una única retribución fija para cada puesto de trabajo.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): retribución única fija por puesto.' },
+          { text: 'Las organizaciones flexibles utilizan el "broadbanding", que consiste en abanicos salariales con mínimos y máximos.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): bandas con mínimos y máximos.' },
+          { text: 'Las estructuras rígidas por grados asignan un salario específico a cada categoría o rango de puntuación.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): salario específico por categoría o rango.' },
+          { text: 'Las estructuras flexibles son menos motivantes porque complican la negociación individual.', answer: 'F', explanation: 'Tema 7 (pág. 192-199): suelen resultar más motivadoras al vincular progresión al desempeño.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-20',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '20.- Indique la veracidad de los siguientes componentes de una estructura flexible:',
+        options: [
+          { text: 'El abanico salarial es el cociente entre el salario más alto y el más bajo de toda la empresa.', answer: 'V', explanation: 'Tema 7 (pág. 185-188 y 192-199): salario máximo dividido entre salario mínimo.' },
+          { text: 'La "amplitud" es la diferencia entre el valor en puntos del mayor puesto del nivel y el menor puesto.', answer: 'F', explanation: 'Tema 7 (pág. 192-199 y 207): la diferencia en puntos es la anchura; la amplitud es en dinero (máximo menos mínimo).' },
+          { text: 'El solapamiento permite que un trabajador de un nivel inferior gane más que uno de un nivel superior.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): bandas superpuestas permiten este solapamiento.' },
+          { text: 'Un "tramo" es una división dentro de un nivel que permite aumentar el salario según el rendimiento.', answer: 'V', explanation: 'Tema 7 (pág. 192-199): subdivisión dentro del nivel.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-21',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '21.- Sobre la clasificación de los componentes retributivos (Intrínsecos/Extrínsecos):',
+        options: [
+          { text: 'La compensación intrínseca es subjetiva y depende de la satisfacción personal que el trabajador obtiene de su puesto.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): satisfacción interna derivada del propio trabajo.' },
+          { text: 'La compensación extrínseca está formada por elementos externos percibidos como recompensa por consenso social.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): recompensas externas reconocidas socialmente.' },
+          { text: 'Los elementos de la compensación extrínseca nunca pueden ser percibidos como compensación intrínseca.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): la valoración subjetiva puede matizar la percepción.' },
+          { text: 'El horario flexible es un ejemplo claro de compensación extrínseca.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): condición/beneficio externo proporcionado por la empresa.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-22',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '22- Sobre la retribución financiera y no financiera:',
+        options: [
+          { text: 'La retribución no financiera es inmaterial y no puede adquirirse en los mercados.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): intangibles o no monetarios.' },
+          { text: 'La retribución financiera es tangible y puede valorarse en términos económicos.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): valor económico cuantificable.' },
+          { text: 'El teletrabajo y la jornada continua son ejemplos de retribución financiera.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): son compensaciones no financieras / condiciones laborales.' },
+          { text: 'Los beneficios sociales y los seguros de empresa forman parte de la retribución financiera.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): beneficios con valor económico.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-23',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '23.- Respecto a la retribución en especie y dineraria:',
+        options: [
+          { text: 'La retribución en especie indirecta son bienes que la empresa compra o produce para sus empleados.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): bienes o servicios provistos por la empresa.' },
+          { text: 'Las aportaciones a planes de pensiones se consideran retribución en especie diferida.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): retribución en especie diferida.' },
+          { text: 'La retribución dineraria o directa son contraprestaciones monetarias vinculadas al puesto o desempeño.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): contraprestación monetaria directa.' },
+          { text: 'La retribución en especie propiamente dicha incluye bienes percibidos a lo largo de varios años, como seguros de vida.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): seguros de vida o planes de pensiones son diferidos.' }
+        ]
+      },
+      {
+        id: 'rrhh-t7-24',
+        subjectId: 'rrhh',
+        topic: 'Tema 7',
+        enunciado: '24.- Sobre la retribución fija y variable:',
+        options: [
+          { text: 'El salario base se establece habitualmente por ley o por convenio colectivo.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): fijado por convenio o norma laboral.' },
+          { text: 'Los complementos salariales funcionales (nocturnidad, riesgo) forman parte de la retribución variable.', answer: 'F', explanation: 'Tema 7 (pág. 183-184): complementos ligados a condiciones del puesto/jornada, distintos de la variable por rendimiento/objetivos.' },
+          { text: 'Los incentivos son un tipo de retribución variable a corto plazo asociados generalmente a las ventas.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): incentivos variables a corto plazo.' },
+          { text: 'Los planes de opciones sobre acciones ("stock options") son una forma de retribución variable a largo plazo.', answer: 'V', explanation: 'Tema 7 (pág. 183-184): retribución variable a largo plazo.' }
+        ]
+      },
+
+      // ==================== BLOQUE 7 = Bloques_Examenes_DERH.pdf (27 PREGUNTAS · 4 AFIRMACIONES C/U) ====================
+      {
+        id: 'rrhh-ex-1',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '1. Sobre los términos recurso humano y capital humano (Bloques_Examenes_DERH.pdf · Tema 1):',
+        options: [
+          { text: 'El término «capital humano» hace referencia a los aspectos intangibles del personal.', answer: 'V', explanation: 'El capital humano es lo intangible: competencias, habilidades, capacidad de aprendizaje.' },
+          { text: 'El término «capital humano» hace referencia a todas y cada una de las personas que trabajan en la organización, incluyendo sus competencias, habilidades, capacidad de aprendizaje, etc.', answer: 'V', explanation: 'Al añadir las competencias se está describiendo el capital humano. Si pusiera «recurso humano», sería falsa.' },
+          { text: 'El término «recurso humano» hace referencia a los aspectos intangibles del personal.', answer: 'F', explanation: 'El recurso humano son las personas, lo tangible.' },
+          { text: 'Los términos «recurso humano» y «capital humano» no son análogos.', answer: 'F', explanation: 'Sí son análogos: análogo significa parecido, no idéntico.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-2',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '2. Sobre los términos recurso humano y capital humano (variante) (Bloques_Examenes_DERH.pdf · Tema 1):',
+        options: [
+          { text: 'El término «capital humano» tiene en cuenta al individuo y sus competencias.', answer: 'V', explanation: 'Es la definición de capital humano.' },
+          { text: 'El término «recurso humano» hace referencia a todas y cada una de las personas que trabajan en la organización, incluyendo sus competencias, habilidades, capacidad de aprendizaje, etc.', answer: 'F', explanation: 'La primera parte es correcta, pero al añadir las competencias se pasa al capital humano.' },
+          { text: 'El término «recurso humano» tiene en cuenta al individuo y sus competencias.', answer: 'F', explanation: 'Las competencias son capital humano.' },
+          { text: 'Los términos «recurso humano» y «capital humano» son análogos.', answer: 'V', explanation: 'Análogo es parecido, no idéntico.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-3',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '3. Sobre la función de dirección y gestión de recursos humanos (Bloques_Examenes_DERH.pdf · Tema 1):',
+        options: [
+          { text: 'La función de dirección y gestión de recursos humanos concibe al personal como un coste a minimizar.', answer: 'F', explanation: 'Eso es la administración de personal, el enfoque antiguo.' },
+          { text: 'La función de dirección y gestión de recursos humanos concibe al personal como un recurso a optimizar.', answer: 'V', explanation: 'Es el enfoque moderno.' },
+          { text: 'La función de dirección y gestión de recursos humanos se puede caracterizar por un departamento de recursos humanos que realiza tareas de tipo administrativo.', answer: 'F', explanation: 'Las tareas administrativas caracterizan a la administración de personal.' },
+          { text: 'La función de dirección y gestión de recursos humanos se puede caracterizar por un departamento de recursos humanos con escasa autonomía.', answer: 'F', explanation: 'Tiene amplia autonomía y depende de la dirección general.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-4',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '4. Al analizar el organigrama de una empresa (Bloques_Examenes_DERH.pdf · Tema 1):',
+        options: [
+          { text: 'Una función de carácter funcional del departamento de recursos humanos con respecto al resto de departamentos indica la existencia de una relación de dirección y gestión de recursos humanos.', answer: 'V', explanation: 'La relación funcional es la del departamento de primer nivel.' },
+          { text: 'Una función de staff (asesoramiento) del departamento de recursos humanos indica la existencia de una relación de administración de personal.', answer: 'V', explanation: 'Asesora pero no decide.' },
+          { text: 'Una función jerárquica del departamento de recursos humanos con respecto a otros departamentos, indica la existencia de una relación de administración de personal.', answer: 'V', explanation: 'La relación jerárquica es vertical y propia del modelo antiguo.' },
+          { text: 'Todas las respuestas anteriores son verdaderas.', answer: 'V', explanation: 'Las tres lo son. Este bloque es todo verdadero.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-5',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '5. Sobre las fases del proceso de dirección estratégica de recursos humanos (Bloques_Examenes_DERH.pdf · Tema 2):',
+        options: [
+          { text: 'La fase de análisis estratégico incluye la misión, el diagnóstico interno y el diagnóstico externo.', answer: 'V', explanation: 'Ese es el contenido de la primera fase.' },
+          { text: 'Las fases del proceso de dirección estratégica de recursos humanos son análisis, formulación, implantación y control.', answer: 'V', explanation: 'Son las cuatro fases.' },
+          { text: 'Las fases del proceso de dirección estratégica de recursos humanos son misión, visión, diagnóstico externo y diagnóstico interno.', answer: 'F', explanation: 'Eso es el contenido de la fase de análisis, no las fases.' },
+          { text: 'Las fases del proceso de dirección estratégica de recursos humanos son objetivos, estrategias, planes y control.', answer: 'F', explanation: 'Objetivos, estrategias y planes son subfases de la formulación.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-6',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '6. Sobre la estrategia de liderazgo en costes (Bloques_Examenes_DERH.pdf · Tema 2):',
+        options: [
+          { text: 'Una estrategia de liderazgo en costes establece una planificación laxa del trabajo.', answer: 'F', explanation: 'La planificación laxa es de la diferenciación. En costes la planificación es explícita y rígida.' },
+          { text: 'Una estrategia de liderazgo en costes hace énfasis en la retribución basada en el puesto de trabajo.', answer: 'V', explanation: 'Costes retribuye el puesto; diferenciación retribuye a la persona y el rendimiento.' },
+          { text: 'Una estrategia de liderazgo en costes hace uso de la formación basada en equipos.', answer: 'F', explanation: 'La formación en equipos es de la diferenciación. En costes es individual y específica del puesto.' },
+          { text: 'Una estrategia de liderazgo en costes supone la realización de una descripción explícita de los puestos de trabajo.', answer: 'V', explanation: 'Puestos muy definidos y descritos al detalle.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-7',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '7. Sobre el entorno y la estrategia de diferenciación (Bloques_Examenes_DERH.pdf · Tema 2):',
+        options: [
+          { text: 'En un entorno cierto y con cambios irrelevantes es recomendable aplicar una estrategia de diferenciación.', answer: 'F', explanation: 'Ese entorno pide liderazgo en costes.' },
+          { text: 'En un entorno con cambios importantes y complejo es recomendable aplicar una estrategia de diferenciación.', answer: 'V', explanation: 'La complejidad exige flexibilidad.' },
+          { text: 'En un entorno incierto y dinámico es recomendable aplicar una estrategia de diferenciación.', answer: 'V', explanation: 'Mismo caso con otras palabras.' },
+          { text: 'En un entorno sencillo y estable es recomendable aplicar una estrategia de diferenciación.', answer: 'F', explanation: 'Ese entorno pide costes.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-8',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '8. Sobre las prácticas de recursos humanos propuestas por Miles y Snow (1984) (Bloques_Examenes_DERH.pdf · Tema 2):',
+        options: [
+          { text: 'Un sistema «buy» o de mercado es típico de organizaciones con orientación interna hacia la carrera empresarial.', answer: 'F', explanation: '«Buy» es comprar talento fuera: la orientación es externa.' },
+          { text: 'Un sistema «buy» o de mercado emplea un sistema de recompensas basados en el rendimiento con énfasis en la equidad interna.', answer: 'F', explanation: 'El rendimiento sí, pero el énfasis es en la equidad externa.' },
+          { text: 'Un sistema «make» o interno fomenta el desarrollo del capital humano de la organización empresarial.', answer: 'V', explanation: '«Make» es formar y promocionar desde dentro.' },
+          { text: 'Un sistema «make» o de interno emplea un sistema de recompensas basados en el puesto de trabajo con énfasis en la equidad externa.', answer: 'F', explanation: 'El puesto sí, pero el énfasis es en la equidad interna.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-9',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '9. Sobre los conceptos de planificación de plantillas (Bloques_Examenes_DERH.pdf · Tema 3):',
+        options: [
+          { text: 'El personal teórico necesario (PTN) se estima dividiendo la carga de trabajo por el número de horas productivas.', answer: 'V', explanation: 'Es la fórmula del PTN.' },
+          { text: 'Las necesidades netas de personal (NNP) se calculan dividiendo el personal teórico necesario (PTN) por el coeficiente de asistencia.', answer: 'F', explanation: 'Esa división da el personal real requerido. Las NNP son PRR menos plantilla actual.' },
+          { text: 'Las necesidades netas de personal (NNP) siempre son mayores que el personal real requerido (PRR).', answer: 'F', explanation: 'Son menores: se descuenta la plantilla existente. Pueden ser negativas.' },
+          { text: 'Los días efectivos trabajados (DET) se calculan restando las ausencias no convencionales a los días reales trabajados (DRT).', answer: 'V', explanation: 'Días reales menos ausencias no convencionales.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-10',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '10. Sobre las relaciones entre PTN, PRR y los distintos tipos de días (Bloques_Examenes_DERH.pdf · Tema 3):',
+        options: [
+          { text: 'El personal real requerido (PRR) nunca puede ser igual al personal teórico necesario (PTN).', answer: 'F', explanation: 'Si el coeficiente de asistencia es 1, PRR y PTN coinciden.' },
+          { text: 'El valor del coeficiente de asistencia siempre es igual o superior a 1.', answer: 'F', explanation: 'Es DET entre DRT, así que es igual o inferior a 1.' },
+          { text: 'Los días efectivos trabajados (DET) siempre son mayores que los días teóricos trabajados (DTT).', answer: 'F', explanation: 'El orden es DTT ≥ DRT ≥ DET. Los efectivos son los menores.' },
+          { text: 'Los días reales trabajados (DRT) siempre son mayores que los días teóricos trabajados (DTT).', answer: 'F', explanation: 'Los teóricos son el techo. Este bloque es todo falso.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-11',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '11. DRT = 220; DET = 209; horas no productivas = 100; plantilla actual = 12; PTN = 10 trabajadores (Bloques_Examenes_DERH.pdf · Tema 3):',
+        options: [
+          { text: 'El coeficiente de asistencia es del 5%.', answer: 'F', explanation: 'El coeficiente es DET/DRT = 209/220 = 0,95, es decir el 95%. El 5% es lo que falta.' },
+          { text: 'El coeficiente de productividad es del 95%.', answer: 'F', explanation: 'El 95% es el coeficiente de asistencia. El de productividad relaciona las horas productivas con la jornada.' },
+          { text: 'El coeficiente de asistencia es del 95%.', answer: 'V', explanation: '209/220 = 0,95.' },
+          { text: 'El personal real requerido es de 10.', answer: 'F', explanation: 'PRR = PTN/coeficiente = 10/0,95 = 10,53, que se redondea al alza: 11 trabajadores.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-12',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '12. DRT = 220; ausencias no convencionales = 0; horas no productivas = 100; plantilla actual = 15; PTN = 10 trabajadores (Bloques_Examenes_DERH.pdf · Tema 3):',
+        options: [
+          { text: 'El coeficiente de asistencia es del 95%.', answer: 'F', explanation: 'Con cero ausencias no convencionales DET = DRT y el coeficiente es del 100%.' },
+          { text: 'El personal real requerido (PRR) es de 10 trabajadores.', answer: 'V', explanation: '10 dividido entre un coeficiente de 1 sigue siendo 10.' },
+          { text: 'El personal real requerido (PRR) es de 15 trabajadores.', answer: 'F', explanation: '15 es la plantilla actual, no lo requerido.' },
+          { text: 'Las necesidades netas de personal (NNP) son de 5 trabajadores.', answer: 'F', explanation: 'Se necesitan 10 y hay 15: no faltan cinco, sobran cinco.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-13',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '13. Sobre la jerarquía de información en el análisis de puestos (Bloques_Examenes_DERH.pdf · Tema 4):',
+        options: [
+          { text: 'Un elemento es el conjunto de operaciones que requieren para su ejecución de esfuerzos físico y/o mentales.', answer: 'F', explanation: 'Esa es la tarea. El elemento es la unidad mínima e indivisible del trabajo.' },
+          { text: 'Una función o deber recoge las obligaciones y responsabilidades que requieren una total dedicación de la persona.', answer: 'F', explanation: 'La dedicación total de una persona define la posición, que está por encima de la función o deber.' },
+          { text: 'Una ocupación es un conjunto de puestos de trabajo en profesiones y actividades relacionadas.', answer: 'V', explanation: 'Es la cúspide de la pirámide.' },
+          { text: 'Una tarea es el conjunto de funciones o deberes que han de ser realizada por un trabajador o varios trabajadores.', answer: 'F', explanation: 'Esa es la definición de puesto de trabajo. La tarea está muy por debajo.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-14',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '14. Sobre la relación entre puesto y posición (Bloques_Examenes_DERH.pdf · Tema 4):',
+        options: [
+          { text: 'Un puesto de trabajo puede incluir múltiples posiciones.', answer: 'V', explanation: 'Un mismo puesto puede tener varios ocupantes.' },
+          { text: 'Una posición puede incluir múltiples puestos de trabajo.', answer: 'F', explanation: 'Al revés: cada posición corresponde a un solo puesto.' },
+          { text: 'El mínimo de posiciones en un puesto de trabajo es uno.', answer: 'V', explanation: 'Si no hay nadie ocupándolo, no hay posición.' },
+          { text: 'El número de posiciones siempre es igual o superior al de puestos de trabajos.', answer: 'V', explanation: 'Consecuencia directa de lo anterior.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-15',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '15. Sobre las fases de la ADPT (Bloques_Examenes_DERH.pdf · Tema 4):',
+        options: [
+          { text: 'En la fase de estructuración y delimitación del proceso se establece el cronograma.', answer: 'V', explanation: 'Planificar los tiempos es parte del diseño.' },
+          { text: 'En la fase de estructuración y delimitación del proceso se realiza una campaña de comunicación.', answer: 'F', explanation: 'La comunicación va en la puesta en marcha.' },
+          { text: 'En la fase de integración de la información se forman los analistas, si fuera necesario.', answer: 'F', explanation: 'Los analistas se forman antes de recoger datos.' },
+          { text: 'En la fase de puesta en marcha y desarrollo se establece qué información se va a recoger.', answer: 'F', explanation: 'Decidir qué información recoger es diseño, o sea estructuración.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-16',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '16. Sobre los métodos de análisis de puestos (Bloques_Examenes_DERH.pdf · Tema 4):',
+        options: [
+          { text: 'El grado de estandarización es alto en el panel de expertos y bajo en el diario de actividades.', answer: 'F', explanation: 'Al revés: el diario sigue un formato fijo y el panel es una discusión abierta.' },
+          { text: 'La calidad de la información es secundaria en el panel de expertos y primaria en la observación directa.', answer: 'V', explanation: 'El panel opina sobre el puesto; el observador ve el puesto.' },
+          { text: 'La influencia del analista es elevada tanto en la entrevista como en la observación directa.', answer: 'V', explanation: 'En ambos es el analista quien recoge e interpreta.' },
+          { text: 'Los métodos menos económicos son el cuestionario y el diario de actividades.', answer: 'F', explanation: 'Esos son de los más baratos. Los caros son la entrevista y la observación.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-17',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '17. Sobre el método puntuación de factores (Bloques_Examenes_DERH.pdf · Tema 5):',
+        options: [
+          { text: 'La Organización Internacional del Trabajo (OIT) recomienda valorar tres grupos de factores: esfuerzos, responsabilidades y condiciones de trabajo.', answer: 'F', explanation: 'Son cuatro grupos: falta la capacidad o aptitudes.' },
+          { text: 'Se recomienda que las ponderaciones de las condiciones de trabajo sean siempre superiores a las ponderaciones de las responsabilidades.', answer: 'F', explanation: 'Las responsabilidades pesan más que las condiciones de trabajo.' },
+          { text: 'Se recomienda que las ponderaciones de los esfuerzos se encuentren entre el 25% y el 40%.', answer: 'F', explanation: 'Ese no es el rango que se recomienda para los esfuerzos.' },
+          { text: 'Se recomienda un número de grados elevados para aquellos factores más importantes.', answer: 'V', explanation: 'Más grados permiten discriminar mejor donde más importa.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-18',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '18. Sobre el sistema de jerarquización única empleado en la valoración de puestos de trabajo (Bloques_Examenes_DERH.pdf · Tema 5):',
+        options: [
+          { text: 'Es un método de sencilla aplicación, recomendado por la Organización Internacional del Trabajo (OIT).', answer: 'V', explanation: 'Es el más simple de los métodos clásicos recogidos por la OIT.' },
+          { text: 'Es un método objetivo comparativamente con el método Hay.', answer: 'F', explanation: 'Es cualitativo y global, por tanto subjetivo. El Hay es cuantitativo y mucho más objetivo.' },
+          { text: 'Es un método útil y aconsejado para empresas grandes.', answer: 'F', explanation: 'Solo sirve para empresas pequeñas, con pocos puestos y bien conocidos.' },
+          { text: 'Si cambia o aparece un nuevo puesto de trabajo, no es necesario volver a realizar una nueva valoración.', answer: 'F', explanation: 'Es su principal defecto: cualquier puesto nuevo obliga a rehacer toda la ordenación.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-19',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '19. Sobre el método HAY (Bloques_Examenes_DERH.pdf · Tema 5):',
+        options: [
+          { text: 'El factor Competencia se divide en tres subfactores.', answer: 'V', explanation: 'Técnica, directiva y relaciones humanas.' },
+          { text: 'El factor Competencia técnica se divide en tres subfactores.', answer: 'F', explanation: 'La competencia técnica ya es un subfactor, no se subdivide.' },
+          { text: 'El factor Responsabilidad se divide en tres subfactores.', answer: 'V', explanation: 'Libertad de actuar, magnitud e impacto de los resultados.' },
+          { text: 'El factor Solución de Problemas se divide en tres subfactores.', answer: 'F', explanation: 'Son dos: marco de reflexión y exigencia de los problemas.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-20',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '20. Conociendo que el factor «Experiencia» vale 100 puntos y posee 5 grados (Bloques_Examenes_DERH.pdf · Tema 5):',
+        options: [
+          { text: 'El valor del Grado 2 mediante el uso de una progresión aritmética general es inferior a 50 puntos.', answer: 'V', explanation: 'Grado 1 = 100/5 = 20 y la razón también es 20, así que el Grado 2 vale 40.' },
+          { text: 'El valor del Grado 2 mediante el uso de una progresión aritmética (20%) es inferior a 50 puntos.', answer: 'V', explanation: 'El Grado 1 es el 20% de 100 = 20, y la razón (100-20)/4 = 20. Sale la misma serie: 40.' },
+          { text: 'El valor del Grado 2 mediante el uso de una progresión aritmética (Grado 0) es inferior a 50 puntos.', answer: 'F', explanation: 'En la variante de punto cero la serie arranca en el Grado 0: 0, 25, 50, 75, 100. El Grado 2 vale 50 exactos, y 50 no es inferior a 50.' },
+          { text: 'El valor del Grado 2 mediante el uso de una progresión geométrica (Grado 0) es inferior a 50 puntos.', answer: 'V', explanation: 'La serie es 6,25; 12,5; 25; 50; 100 empezando en el Grado 0, así que el Grado 2 vale 25.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-21',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '21. Sobre el proceso de evaluación del desempeño (Bloques_Examenes_DERH.pdf · Tema 6):',
+        options: [
+          { text: 'En la fase de aplicación se establece el método de evaluación del desempeño.', answer: 'F', explanation: 'El método se elige en el diseño, que es la primera fase.' },
+          { text: 'En la fase de diseño se realiza la comunicación del proceso a los implicados.', answer: 'F', explanation: 'La comunicación y la gestión de resistencias son de la implantación.' },
+          { text: 'En la fase de implantación se realiza la entrevista de evaluación.', answer: 'F', explanation: 'La entrevista es de la aplicación, junto con la recogida de información y la valoración.' },
+          { text: 'Todas las anteriores son falsas.', answer: 'V', explanation: 'Las tres están desplazadas una fase. Este bloque es el clásico «todas falsas» con la cuarta verdadera.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-22',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '22. Sobre la entrevista de evaluación (Bloques_Examenes_DERH.pdf · Tema 6):',
+        options: [
+          { text: 'Se realiza antes de proceder a la evaluación del empleado.', answer: 'F', explanation: 'Va después: primero se evalúa y luego se comunica.' },
+          { text: 'Se realiza después de proceder a la evaluación del empleado.', answer: 'V', explanation: 'Su función es comunicar los resultados ya obtenidos.' },
+          { text: 'Solo se realiza si el empleado es evaluado negativamente.', answer: 'F', explanation: 'Se hace siempre: no es un castigo sino una herramienta de desarrollo.' },
+          { text: 'Una vez realizada, se establecen los objetivos a cumplir por el entrevistado en su desempeño.', answer: 'V', explanation: 'Cierra el ciclo y abre el siguiente periodo.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-23',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '23. Sobre el abanico salarial, la amplitud, la anchura y el solapamiento (Bloques_Examenes_DERH.pdf · Tema 7):',
+        options: [
+          { text: 'El abanico salarial puede calcularse como la diferencia entre el salario máximo y el salario mínimo de un nivel o categoría.', answer: 'F', explanation: 'El abanico es de toda la empresa. Lo de un nivel concreto es la amplitud.' },
+          { text: 'El solapamiento entre niveles es la diferencia entre la amplitud y la anchura de dos niveles.', answer: 'F', explanation: 'No se pueden restar: la amplitud va en dinero y la anchura en puntos. El solapamiento es la parte de banda salarial compartida por dos niveles.' },
+          { text: 'La amplitud de un nivel es la diferencia entre el salario máximo y el salario mínimo de un nivel o categoría.', answer: 'V', explanation: 'Es la altura del rectángulo, en dinero.' },
+          { text: 'La anchura de un nivel es la diferencia entre el salario máximo y el salario mínimo de un nivel o categoría.', answer: 'F', explanation: 'La anchura es la base y va en puntos de valoración. Anchura en puntos, altura en dinero.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-24',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '24. Sobre las estructuras salariales (Bloques_Examenes_DERH.pdf · Tema 7):',
+        options: [
+          { text: 'Una estructura salarial flexible asigna a cada puesto o categoría una única remuneración.', answer: 'F', explanation: 'Eso es la rígida. La flexible asigna una banda.' },
+          { text: 'Una estructura salarial flexible asigna a cada puesto o categoría un abanico salarial.', answer: 'V', explanation: 'La banda es lo que la hace flexible.' },
+          { text: 'Lo más habitual es establecer estructuras salariales rígidas donde se permite retribuir tanto las características del puesto como el desempeño del trabajador.', answer: 'F', explanation: 'Doble error: lo habitual son las flexibles, y solo ellas permiten retribuir el desempeño.' },
+          { text: 'Una estructura salarial simple es poco motivante y compleja a nivel administrativo.', answer: 'V', explanation: 'La simple es la rígida: un salario por puesto, sin recorrido y con mucha gestión.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-25',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '25. Sobre las políticas y las estructuras salariales (Bloques_Examenes_DERH.pdf · Tema 7):',
+        options: [
+          { text: 'Las estructuras salariales son aquellas orientaciones encaminadas a distribuir las cantidades presupuestadas para retribuir al personal en un periodo determinado.', answer: 'F', explanation: 'Esa es la definición de política salarial. Están intercambiadas a propósito.' },
+          { text: 'Política salarial es el conjunto de retribuciones que se paga en una organización.', answer: 'F', explanation: 'Esa es la definición de estructura salarial.' },
+          { text: 'A la hora de establecer las políticas salariales, los dos aspectos más relevantes son la consecución de la equidad interna y la equidad organizacional empresarial.', answer: 'V', explanation: 'Las políticas salariales se construyen sobre la equidad.' },
+          { text: 'A la hora de establecer las políticas salariales, los dos aspectos más relevantes son la elaboración de estructuras rígidas y estructuras flexibles.', answer: 'F', explanation: 'Las estructuras vienen después de las políticas, no son su aspecto central.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-26',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '26. Sobre la compensación y los tipos de retribución (Bloques_Examenes_DERH.pdf · Tema 7):',
+        options: [
+          { text: 'La compensación intrínseca está constituida por aquellos elementos percibidos por los empleados como recompensas.', answer: 'V', explanation: 'Es subjetiva: depende de lo que cada persona valore.' },
+          { text: 'La retribución inmaterial no puede valorarse en términos económicos ni puede ser adquirida en los mercados.', answer: 'V', explanation: 'Por eso es no financiera.' },
+          { text: 'La retribución indirecta son aquellas recompensas extrínsecas que tienen valor monetario y que la empresa compra o produce para su personal.', answer: 'V', explanation: 'Es la definición de retribución en especie.' },
+          { text: 'La retribución variable se establece en función de las condiciones personales y los resultados obtenidos.', answer: 'V', explanation: 'La variable va ligada a la persona. Este bloque es todo verdadero.' }
+        ]
+      },
+      {
+        id: 'rrhh-ex-27',
+        subjectId: 'rrhh',
+        topic: 'Bloque 7',
+        enunciado: '27. Sobre la compensación y los tipos de retribución (variante) (Bloques_Examenes_DERH.pdf · Tema 7):',
+        options: [
+          { text: 'La compensación extrínseca está constituida por aquellos elementos percibidos por los empleados como recompensas, aunque no exista un consenso social sobre ello.', answer: 'F', explanation: 'Lo que define a la extrínseca es justamente que sí hay consenso social sobre su valor.' },
+          { text: 'La retribución directa no puede valorarse en términos económicos ni puede ser adquirida en los mercados.', answer: 'F', explanation: 'La directa es dinero: se valora y se adquiere perfectamente.' },
+          { text: 'La retribución no financiera son aquellas recompensas extrínsecas que tienen valor monetario y que la empresa compra o produce para su personal.', answer: 'F', explanation: 'Esa es la indirecta. La no financiera no tiene valor monetario.' },
+          { text: 'La retribución fija se establece en función de las condiciones personales y los resultados obtenidos.', answer: 'F', explanation: 'Esa es la variable. La fija va ligada al puesto. Este bloque es todo falso.' }
+        ]
+      },
+
+      // ==================== GENERAL (18 PREGUNTAS · 4 AFIRMACIONES C/U) ====================
+      {
+        id: 'rrhh-gen-1',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '1.- Indique si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'El término "recurso humano" hace referencia a los aspectos intangibles del personal.', answer: 'F', explanation: 'General (Tema 1, pág. 3-5): "recurso humano" se refiere a las personas que integran la organización.' },
+          { text: 'El término "capital humano" hace referencia a los aspectos tangibles del personal.', answer: 'F', explanation: 'General (Tema 1, pág. 4-5): se refiere a conocimientos, habilidades, experiencia y competencias.' },
+          { text: 'Los términos "recurso humano" y "capital humano" son análogos. (iguales)', answer: 'F', explanation: 'General (Tema 1, pág. 4-5): no son términos idénticos.' },
+          { text: 'El término "recurso humano" hace referencia a todas y cada una de las personas que trabajan en la organización, incluyendo sus competencias, habilidades, capacidad de aprendizaje, etc.', answer: 'V', explanation: 'General (Tema 1, pág. 3-5): según la clave del apartado General.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-2',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '2.- Indique si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'La función de dirección y gestión de recursos humanos concibe al personal como un coste a minimizar.', answer: 'F', explanation: 'General (Tema 1, pág. 4-5): concibe al personal como un recurso a optimizar.' },
+          { text: 'La función de dirección y gestión de recursos humanos concibe al personal como un recurso a optimizar.', answer: 'V', explanation: 'General (Tema 1, pág. 4-5): enfoque de optimización del recurso humano.' },
+          { text: 'La función de dirección y gestión de recursos humanos se puede caracterizar por un departamento de recursos humanos que realiza tareas de tipo administrativo.', answer: 'F', explanation: 'General (Tema 1, pág. 4-5 y 14): supera el enfoque meramente administrativo.' },
+          { text: 'La función de dirección y gestión de recursos humanos se puede caracterizar por un departamento de recursos humanos con escasa autonomía.', answer: 'F', explanation: 'General (Tema 1, pág. 5 y 9-10): cuenta con mayor autonomía y peso organizativo.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-3',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '3.- Indique si son verdaderas o falsas las siguientes afirmaciones sobre las prácticas de recursos humanos propuestas por Miles y Snow (1984):',
+        options: [
+          { text: 'Un sistema "buy" o de mercado es típico de organizaciones con orientación interna hacia la organización empresarial.', answer: 'F', explanation: 'General (Tema 2, pág. 37): el sistema "buy" se orienta al mercado externo.' },
+          { text: 'Un sistema "buy" o de mercado emplea un sistema de recompensas basados en el rendimiento haciendo énfasis en la equidad interna.', answer: 'F', explanation: 'General (Tema 2, pág. 37): enfatiza el mercado externo/equidad externa.' },
+          { text: 'Un sistema "make" o interno fomenta el desarrollo del capital humano de la organización empresarial.', answer: 'V', explanation: 'General (Tema 2, pág. 37): fomenta el desarrollo interno del capital humano.' },
+          { text: 'Un sistema "make" o de interno emplea un sistema de recompensas basados en el puesto de trabajo haciendo énfasis en la equidad externa.', answer: 'F', explanation: 'General (Tema 2, pág. 37): enfatiza la equidad interna.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-4',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '4.- Indique si son verdaderas o falsas las siguientes afirmaciones en la relación puesto y posición:',
+        options: [
+          { text: 'Un puesto de trabajo puede incluir múltiples posiciones.', answer: 'V', explanation: 'General (Tema 4, pág. 62-63): un puesto puede tener varias posiciones.' },
+          { text: 'Una posición puede incluir múltiples puestos de trabajo.', answer: 'F', explanation: 'General (Tema 4, pág. 62-63): una posición se vincula a un trabajador dentro de un puesto.' },
+          { text: 'El mínimo de posiciones en un puesto de trabajo es uno.', answer: 'V', explanation: 'General (Tema 4, pág. 62-63): mínimo de una posición.' },
+          { text: 'El número de posiciones siempre es igual o superior al de puestos de trabajos.', answer: 'V', explanation: 'General (Tema 4, pág. 62-63): relación numérica entre posiciones y puestos.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-5',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '5.- Indique si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'El grado de estandarización es alto en el panel de expertos y bajo en el diario de actividades.', answer: 'V', explanation: 'General (Tema 4, pág. 78-81 y 95): según la clave del apartado General.' },
+          { text: 'La calidad de la información es secundaria en el panel de expertos y primaria en la observación directa.', answer: 'V', explanation: 'General (Tema 4, pág. 78-81 y 95): según la clave del apartado General.' },
+          { text: 'La influencia del analista es elevada tanto en la entrevista como en la observación directa.', answer: 'V', explanation: 'General (Tema 4, pág. 78-81 y 95): alta influencia del analista en ambos.' },
+          { text: 'Los métodos menos económicos son el cuestionario y el diario de actividades.', answer: 'F', explanation: 'General (Tema 4, pág. 78-81 y 95): el cuestionario es económico.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-6',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '6.- Conociendo que el factor "Experiencia" vale 100 puntos y posee 5 grados, señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'El valor del Grado 2 mediante el uso de una progresión aritmética general es inferior a 50 puntos.', answer: 'V', explanation: 'General (Tema 5, pág. 112-116): según la clave del apartado General.' },
+          { text: 'El valor del Grado 2 mediante el uso de una progresión aritmética (20%) es inferior a 50 puntos.', answer: 'V', explanation: 'General (Tema 5, pág. 112-116): según la clave del apartado General.' },
+          { text: 'El valor del Grado 2 mediante el uso de una progresión aritmética (Grado 0) es inferior a 50 puntos.', answer: 'V', explanation: 'General (Tema 5, pág. 112-116): según la clave del apartado General.' },
+          { text: 'El valor del Grado 2 mediante el uso de una progresión geométrica (Grado 0) es inferior a 50 puntos.', answer: 'V', explanation: 'General (Tema 5, pág. 112-116): según la clave del apartado General.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-7',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '7.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'Una estructura salarial flexible asigna a cada puesto o categoría una única remuneración.', answer: 'F', explanation: 'General (Tema 7, pág. 192-199): asigna una banda o abanico salarial.' },
+          { text: 'Una estructura salarial flexible asigna a cada puesto o categoría un abanico salarial.', answer: 'V', explanation: 'General (Tema 7, pág. 192-199): banda salarial con mínimos y máximos.' },
+          { text: 'Lo más habitual es establecer estructuras salariales rígidas donde se permite retribuir tanto las características del puesto como el desempeño del trabajador.', answer: 'F', explanation: 'General (Tema 7, pág. 192-199): las flexibles permiten retribuir puesto y desempeño.' },
+          { text: 'Una estructura salarial simple es poco motivante y compleja a nivel administrativo.', answer: 'V', explanation: 'General (Tema 7, pág. 192-199): según la clave del apartado General.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-8',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '8.- Señale si son verdaderas o falsas las siguientes afirmaciones:',
+        options: [
+          { text: 'La compensación intrínseca está constituida por aquellos elementos percibidos por los empleados como recompensas.', answer: 'V', explanation: 'General (Tema 7, pág. 183-184): satisfacción interna vinculada al trabajo.' },
+          { text: 'La retribución inmaterial no puede valorarse en términos económicos ni puede ser adquirida en los mercados.', answer: 'V', explanation: 'General (Tema 7, pág. 183-184): elementos no financieros/intangibles.' },
+          { text: 'La retribución indirecta son aquellas recompensas extrínsecas que tienen valor monetario y que la empresa compra o produce para su personal.', answer: 'V', explanation: 'General (Tema 7, pág. 183-184): beneficios o retribución en especie.' },
+          { text: 'La retribución variable se establece en función de las condiciones personales y los resultados obtenidos.', answer: 'F', explanation: 'General (Tema 7, pág. 183-184): se vincula a resultados/rendimiento.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-9',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '9.- Señale si son verdaderas o falsas las siguientes afirmaciones sobre conceptos básicos:',
+        options: [
+          { text: 'El término "recursos humanos" se refiere exclusivamente a las competencias y capacidades de los individuos.', answer: 'F', explanation: 'General (Tema 1, pág. 3-5): hace referencia a las personas de la organización.' },
+          { text: 'El "capital humano" es el conjunto de conocimientos, experiencias y habilidades que posee cada persona.', answer: 'V', explanation: 'General (Tema 1, pág. 4-5): conocimientos, experiencias y habilidades de cada persona.' },
+          { text: 'En la función de administración de personal, los trabajadores son vistos como una inversión a largo plazo.', answer: 'F', explanation: 'General (Tema 1, pág. 4-5): enfoque orientado al coste y control administrativo.' },
+          { text: 'La gestión de recursos humanos busca una sinergia entre los objetivos sociales y los económicos de la empresa.', answer: 'V', explanation: 'General (Tema 1, pág. 4-5): sinergia entre objetivos sociales y económicos.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-10',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '10.- Señale si son verdaderas o falsas las afirmaciones sobre la gestión estratégica de RRHH:',
+        options: [
+          { text: 'Existe una gestión estratégica de RRHH (rol primario) cuando el departamento participa en la formulación de la estrategia empresarial.', answer: 'V', explanation: 'General (Tema 2, pág. 30): participación activa en la formulación estratégica.' },
+          { text: 'En una relación interactiva, la comunicación entre la dirección y RRHH fluye en ambos sentidos, pero no hay plena integración.', answer: 'V', explanation: 'General (Tema 2, pág. 30): comunicación bidireccional sin integración plena.' },
+          { text: 'El rol secundario se caracteriza por una orientación a largo plazo y gran poder de decisión del departamento de RR. HH.', answer: 'F', explanation: 'General (Tema 2, pág. 30): el rol secundario carece de poder de decisión estratégica.' },
+          { text: 'Solo cuando existe una relación funcional en el organigrama se puede hablar de una verdadera función de gestión o dirección de RR. HH.', answer: 'V', explanation: 'General (Tema 1, pág. 9-10): relación funcional.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-11',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '11.- Señale si son verdaderas o falsas las afirmaciones sobre las estrategias de Miles y Snow:',
+        options: [
+          { text: 'La estrategia defensora se centra en la estabilidad, la eficiencia y el control de costes.', answer: 'V', explanation: 'General (Tema 2, pág. 36-37): eficiencia y estabilidad.' },
+          { text: 'La estrategia exploradora fomenta el desarrollo interno del personal mediante programas extensivos de formación.', answer: 'F', explanation: 'General (Tema 2, pág. 36-37): orienta más a innovación y captación de capacidades.' },
+          { text: 'Un sistema "buy" o de mercado prioriza el reclutamiento externo y las relaciones a corto plazo.', answer: 'V', explanation: 'General (Tema 2, pág. 37): mercado externo y relaciones más flexibles/corto plazo.' },
+          { text: 'El sistema "make" o interno busca fomentar relaciones laborales a largo plazo y cuida la equidad interna.', answer: 'V', explanation: 'General (Tema 2, pág. 37): relaciones a largo plazo y equidad interna.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-12',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '12.- Señale si son verdaderas o falsas las afirmaciones sobre la jerarquía del Análisis de Puestos (APT):',
+        options: [
+          { text: 'Una "posición" es la unidad mínima de análisis y está vinculada a un trabajador concreto.', answer: 'F', explanation: 'General (Tema 4, pág. 61-63): la unidad mínima es el elemento.' },
+          { text: 'Un "puesto de trabajo" es el conjunto de funciones que pueden ser realizadas por uno o varios trabajadores.', answer: 'V', explanation: 'General (Tema 4, pág. 62-63): definición de puesto de trabajo.' },
+          { text: 'Una "familia de puestos" agrupa puestos con tareas semejantes que requieren cualidades similares.', answer: 'V', explanation: 'General (Tema 4, pág. 62-63): definición de familia de puestos.' },
+          { text: 'El concepto de "carrera" se refiere a la serie de puestos por los que pasa una persona a lo largo del tiempo.', answer: 'V', explanation: 'General (Tema 4, pág. 62-63): trayectoria sucesiva de puestos.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-13',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '13.- Señale si son verdaderas o falsas las afirmaciones sobre los métodos de recogida de información en el APT:',
+        options: [
+          { text: 'El cuestionario es el método más económico y permite recoger información de muchas personas en poco tiempo.', answer: 'V', explanation: 'General (Tema 4, pág. 78-81 y 95): económico y rápido.' },
+          { text: 'La observación directa es ideal para puestos con procesos mentales complejos y tareas técnicas.', answer: 'F', explanation: 'General (Tema 4, pág. 78-81): no capta bien procesos mentales complejos.' },
+          { text: 'El panel de expertos es especialmente útil para describir puestos de nueva o reciente creación.', answer: 'V', explanation: 'General (Tema 4, pág. 78-81): útil para puestos nuevos o emergentes.' },
+          { text: 'En el diario de actividades, la carga de la recogida de información recae principalmente sobre el analista externo.', answer: 'F', explanation: 'General (Tema 4, pág. 78-81): recae en el ocupante que anota sus actividades.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-14',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '14.- Señale si son verdaderas o falsas las afirmaciones sobre la valoración de puestos de trabajo (VPT):',
+        options: [
+          { text: 'La VPT valora las aptitudes y el desempeño de la persona que ocupa el puesto, no el contenido del puesto en sí.', answer: 'F', explanation: 'General (Tema 5, pág. 102): valora el contenido del puesto, no a la persona.' },
+          { text: 'Los métodos cuantitativos permiten establecer diferencias numéricas de valor entre los puestos.', answer: 'V', explanation: 'General (Tema 5, pág. 109): asignan puntuaciones.' },
+          { text: 'En el método de puntuación de factores, los grados o niveles de un factor pueden superponerse entre sí.', answer: 'F', explanation: 'General (Tema 5, pág. 111-112): los niveles no deben superponerse.' },
+          { text: 'La OIT recomienda basar la valoración en cuatro grupos: aptitudes, esfuerzos, responsabilidades y condiciones de trabajo.', answer: 'V', explanation: 'General (Tema 5, pág. 109-110): cuatro grupos base de la OIT.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-15',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '15.- Señale si son verdaderas o falsas las afirmaciones sobre la evaluación del desempeño:',
+        options: [
+          { text: 'La evaluación de rasgos es muy fiable y válida porque describe objetivamente el desempeño.', answer: 'F', explanation: 'General (Tema 6, pág. 156): menor precisión conductual que conductas o resultados.' },
+          { text: 'El "Efecto de Halo" ocurre cuando el evaluador generaliza la nota de un solo factor a todos los demás aspectos del desempeño.', answer: 'V', explanation: 'General (Tema 6, pág. 160-161): generaliza un factor al resto.' },
+          { text: 'El error de "Tendencia Central" consiste en evaluar a la mayoría de las personas en el punto medio de la escala.', answer: 'V', explanation: 'General (Tema 6, pág. 160-161): concentra puntuaciones en el valor central.' },
+          { text: 'La evaluación de conductas ofrece indicadores directamente observables tomados de las actuaciones habituales en el trabajo.', answer: 'V', explanation: 'General (Tema 6, pág. 156-157): indicadores conductuales observables.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-16',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '16.- Señale si son verdaderas o falsas las afirmaciones sobre la equidad salarial:',
+        options: [
+          { text: 'Existe equidad interna individual cuando el salario real coincide exactamente con el salario de la línea de regresión.', answer: 'V', explanation: 'General (Tema 7, pág. 186-188): coincidencia con la línea de regresión interna.' },
+          { text: 'Un valor de equidad interna menor a cero (< 0) indica que el trabajador cobra más de lo que marca la regresión de la empresa.', answer: 'F', explanation: 'General (Tema 7, pág. 186-188): indica que cobra por debajo de la regresión.' },
+          { text: 'La competitividad externa compara las remuneraciones de la empresa con las del mercado de trabajo.', answer: 'V', explanation: 'General (Tema 7, pág. 188-191): relación frente al mercado.' },
+          { text: 'El abanico salarial es el cociente entre el salario más alto y el más bajo de la organización.', answer: 'V', explanation: 'General (Tema 7, pág. 185-188): salario máximo entre salario mínimo.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-17',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '17.- Señale si son verdaderas o falsas las siguientes afirmaciones sobre la estructura salarial:',
+        options: [
+          { text: 'Una estructura rígida establece una retribución única para cada valoración de puesto.', answer: 'V', explanation: 'General (Tema 7, pág. 192-199): retribución única por puesto/nivel.' },
+          { text: 'El "broadbanding" consiste en tener pocos niveles jerárquicos pero con bandas salariales muy amplias.', answer: 'V', explanation: 'General (Tema 7, pág. 192-199): pocos niveles y bandas amplias.' },
+          { text: 'En una estructura con intervalo salarial, es imposible que un puesto de nivel inferior cobre más que uno de nivel superior.', answer: 'F', explanation: 'General (Tema 7, pág. 192-199): el solapamiento puede permitirlo.' },
+          { text: 'La "anchura" de un nivel es la diferencia en puntos entre el puesto más valorado y el menos valorado dentro de ese nivel.', answer: 'V', explanation: 'General (Tema 7, pág. 192-199 y 207): diferencia en puntos del nivel.' }
+        ]
+      },
+      {
+        id: 'rrhh-gen-18',
+        subjectId: 'rrhh',
+        topic: 'General',
+        enunciado: '18.- Señale si son verdaderas o falsas las siguientes afirmaciones sobre los componentes de la compensación:',
+        options: [
+          { text: 'La compensación intrínseca es subjetiva y depende de la satisfacción interna que el trabajador obtiene de su labor.', answer: 'V', explanation: 'General (Tema 7, pág. 183-184): satisfacción interna del trabajo.' },
+          { text: 'La retribución indirecta o en especie incluye beneficios que no tienen valor monetario.', answer: 'F', explanation: 'General (Tema 7, pág. 183-184): tienen valor económico.' },
+          { text: 'Las "stock options" (opciones sobre acciones) se consideran una forma de retribución variable a largo plazo.', answer: 'V', explanation: 'General (Tema 7, pág. 183-184): variable a largo plazo.' },
+          { text: 'La retribución fija garantiza al empleado percibir una cantidad por un tiempo definido, independientemente de los resultados.', answer: 'V', explanation: 'General (Tema 7, pág. 183-184): cantidad fija periódica.' }
+        ]
+      }
+    ];
+
+    // Asigna exactamente cada pregunta a su bloque correspondiente (Tema 1..7 -> Bloque 1..6) y General
+    const DEFAULT_QUESTIONS = RAW_QUESTIONS.map((q) => ({
+      ...q,
+      topic: normalizeTopicLabel(q.topic)
+    }));
+
+    /* =====================================================================
+       ESTADO GLOBAL DE LA APLICACIÓN
+       ===================================================================== */
+    let store = {
+      subjects: structuredClone(DEFAULT_SUBJECTS),
+      questions: structuredClone(DEFAULT_QUESTIONS),
+      wrongQuestionIds: [],
+      fullTestProgress: {},
+      activeSubjectId: 'rrhh',
+      currentView: 'subjects',
+      selectedMode: 'instant_on_error',
+      selectedScope: 'Bloque 1',
+      session: {
+        questionIds: [],
+        currentIndex: 0,
+        answersByQId: {},
+        lockedByQId: {},
+        lastSummary: null
+      }
+    };
+
+    const els = {};
+
+    function cacheElements() {
+      const ids = [
+        'btnHeaderBack', 'headerTitle', 'headerSubtitle', 'btnOpenManager', 'btnInstallGuide',
+        'toastBanner', 'toastInner',
+        'viewSubjects', 'subjectsListContainer', 'btnQuickAddSubject',
+        'viewSubjectHub', 'hubSubjectStats', 'hubSubjectName', 'hubSubjectDesc', 'btnEnterExamReview',
+        'viewTestModes', 'wrongCountBadge', 'btnResetWrongHistory',
+        'viewScopeSelect', 'scopeModePill', 'topicsGridContainer', 'generalScopeContainer', 'fullTestContainer',
+        'viewQuestion', 'qProgressText', 'qTopicBadge', 'qModeBadge', 'qEnunciado',
+        'qOptionsContainer', 'questionNavFooter',
+        'viewSummary', 'summaryScrollContainer', 'summaryHeadline', 'summarySubheadline',
+        'summaryScoreMain', 'summaryFailedScheme', 'btnSummaryRetry', 'btnSummaryHub',
+        'managerModal', 'btnCloseManager', 'tabManagerQuestions', 'tabManagerForm',
+        'tabManagerSubjects', 'viewManagerQuestions', 'filterManagerSubject',
+        'managerCountBadge', 'questionsListContainer', 'btnResetWrongHistoryManager',
+        'btnRestoreDefaults', 'questionForm', 'editQuestionId', 'formSubjectSelect',
+        'formTopicSelect', 'inputEnunciado', 'formOptionsContainer', 'btnCancelEdit',
+        'newSubjectForm', 'inputNewSubjectName', 'inputNewSubjectDesc', 'managerSubjectsList',
+        'installModal', 'btnCloseInstall', 'btnGotItInstall'
+      ];
+      ids.forEach((id) => {
+        els[id] = document.getElementById(id);
+      });
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+
+        if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
+          store.subjects = parsed.subjects;
+        } else {
+          store.subjects = structuredClone(DEFAULT_SUBJECTS);
+        }
+
+        if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+          store.questions = parsed.questions.map((q) => ({
+            ...q,
+            topic: normalizeTopicLabel(q.topic)
+          }));
+        } else {
+          store.questions = structuredClone(DEFAULT_QUESTIONS);
+        }
+
+        if (Array.isArray(parsed.wrongQuestionIds)) {
+          store.wrongQuestionIds = Array.from(new Set(parsed.wrongQuestionIds));
+        }
+        if (parsed.fullTestProgress && typeof parsed.fullTestProgress === 'object') {
+          store.fullTestProgress = parsed.fullTestProgress;
+        }
+        if (typeof parsed.activeSubjectId === 'string' && store.subjects.some((s) => s.id === parsed.activeSubjectId)) {
+          store.activeSubjectId = parsed.activeSubjectId;
+        } else {
+          store.activeSubjectId = store.subjects[0].id;
+        }
+        if (typeof parsed.selectedMode === 'string') {
+          store.selectedMode = parsed.selectedMode;
+        }
+        if (typeof parsed.selectedScope === 'string') {
+          store.selectedScope = parsed.selectedScope === 'Test Completo'
+            ? 'Test Completo'
+            : normalizeTopicLabel(parsed.selectedScope);
+        }
+      } catch (err) {
+        console.error('Error al cargar almacenamiento local:', err);
+        store.subjects = structuredClone(DEFAULT_SUBJECTS);
+        store.questions = structuredClone(DEFAULT_QUESTIONS);
+        store.activeSubjectId = DEFAULT_SUBJECTS[0].id;
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          subjects: store.subjects,
+          questions: store.questions,
+          wrongQuestionIds: Array.from(new Set(store.wrongQuestionIds)),
+          fullTestProgress: store.fullTestProgress,
+          activeSubjectId: store.activeSubjectId,
+          selectedMode: store.selectedMode,
+          selectedScope: store.selectedScope
+        }));
+      } catch (err) {
+        console.error('Error al guardar en localStorage:', err);
+      }
+    }
+
+    /* =====================================================================
+       UTILIDADES DE INTERFAZ Y NAVEGACIÓN
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(message, type = 'info') {
+      if (!els.toastBanner || !els.toastInner) return;
+      clearTimeout(toastTimer);
+      els.toastInner.textContent = message;
+      els.toastInner.className = 'px-4 py-2.5 rounded-2xl text-xs font-semibold text-white shadow-lg border border-white/10 text-center';
+      if (type === 'success') {
+        els.toastInner.classList.add('bg-emerald-600');
+      } else if (type === 'error') {
+        els.toastInner.classList.add('bg-rose-600');
+      } else {
+        els.toastInner.classList.add('bg-gray-900', 'dark:bg-gray-800');
+      }
+      els.toastBanner.classList.remove('hidden');
+      toastTimer = setTimeout(() => {
+        els.toastBanner.classList.add('hidden');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getActiveSubject() {
+      return store.subjects.find((s) => s.id === store.activeSubjectId) || store.subjects[0];
+    }
+
+    function getModeLabel(mode) {
+      if (mode === 'instant_on_error') return 'Corrección al fallar';
+      if (mode === 'end_grading') return 'Corrección al enviar';
+      if (mode === 'wrong_only') return 'Solo falladas';
+      return 'Test';
+    }
+
+    function shuffleArray(items) {
+      const arr = items.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function getFullTestKey(subjectId, mode) {
+      return `${subjectId || 'rrhh'}::${mode || 'instant_on_error'}`;
+    }
+
+    function hasAnyAnswerForQuestion(qId, answersObj) {
+      const list = answersObj && Array.isArray(answersObj[qId]) ? answersObj[qId] : null;
+      return Boolean(list && list.some((val) => val === 'V' || val === 'F'));
+    }
+
+    function syncFullTestProgressFromSession() {
+      if (store.selectedScope !== 'Test Completo') return;
+      const subj = getActiveSubject();
+      if (!subj) return;
+      const key = getFullTestKey(subj.id, store.selectedMode);
+      const currentEntry = store.fullTestProgress[key];
+      if (!currentEntry || currentEntry.completed) return;
+
+      const questionIds = store.session.questionIds || [];
+      const answersByQId = store.session.answersByQId || {};
+      const answeredIds = questionIds.filter((qId) => hasAnyAnswerForQuestion(qId, answersByQId));
+      const remainingIds = questionIds.filter((qId) => !hasAnyAnswerForQuestion(qId, answersByQId));
+
+      let nextIndex = store.session.currentIndex || 0;
+      if (answeredIds.length > 0 && remainingIds.length > 0) {
+        const lastAnsweredIdx = questionIds.reduce((acc, qId, idx) => (
+          hasAnyAnswerForQuestion(qId, answersByQId) ? idx : acc
+        ), -1);
+        if (lastAnsweredIdx >= 0 && lastAnsweredIdx + 1 < questionIds.length) {
+          nextIndex = lastAnsweredIdx + 1;
+        } else {
+          const firstUnanswered = questionIds.findIndex((qId) => !hasAnyAnswerForQuestion(qId, answersByQId));
+          if (firstUnanswered >= 0) nextIndex = firstUnanswered;
+        }
+      }
+
+      store.fullTestProgress[key] = {
+        completed: false,
+        questionIds: questionIds.slice(),
+        currentIndex: nextIndex,
+        answeredIds,
+        remainingIds,
+        answersByQId: structuredClone(answersByQId),
+        lockedByQId: structuredClone(store.session.lockedByQId || {})
+      };
+    }
+
+    function navigateTo(viewName) {
+      if (store.currentView === 'question' && viewName !== 'question' && viewName !== 'summary' && store.selectedScope === 'Test Completo') {
+        syncFullTestProgressFromSession();
+        saveStore();
+      }
+      store.currentView = viewName;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBackButton() {
+      const v = store.currentView;
+      if (v === 'subjectHub') navigateTo('subjects');
+      else if (v === 'testModes') navigateTo('subjectHub');
+      else if (v === 'scopeSelect') navigateTo('testModes');
+      else if (v === 'question') navigateTo('scopeSelect');
+      else if (v === 'summary') navigateTo('subjectHub');
+    }
+
+    function renderApp() {
+      const v = store.currentView;
+
+      els.viewSubjects.classList.toggle('hidden', v !== 'subjects');
+      els.viewSubjectHub.classList.toggle('hidden', v !== 'subjectHub');
+      els.viewTestModes.classList.toggle('hidden', v !== 'testModes');
+      els.viewScopeSelect.classList.toggle('hidden', v !== 'scopeSelect');
+      els.viewQuestion.classList.toggle('hidden', v !== 'question');
+      els.viewSummary.classList.toggle('hidden', v !== 'summary');
+
+      els.btnHeaderBack.classList.toggle('hidden', v === 'subjects');
+
+      const activeSubject = getActiveSubject();
+
+      if (v === 'subjects') {
+        els.headerTitle.textContent = 'Asignaturas · Test V/F';
+        els.headerSubtitle.textContent = `${store.subjects.length} ${store.subjects.length === 1 ? 'asignatura disponible' : 'asignaturas disponibles'}`;
+        renderSubjectsView();
+      } else if (v === 'subjectHub') {
+        els.headerTitle.textContent = activeSubject.name;
+        els.headerSubtitle.textContent = 'Menú de la asignatura';
+        renderSubjectHubView();
+      } else if (v === 'testModes') {
+        els.headerTitle.textContent = 'Test de Repaso Examen';
+        els.headerSubtitle.textContent = activeSubject.name;
+        renderTestModesView();
+      } else if (v === 'scopeSelect') {
+        els.headerTitle.textContent = getModeLabel(store.selectedMode);
+        els.headerSubtitle.textContent = `${activeSubject.name} · Bloques 1–7, General y Test Completo`;
+        renderScopeSelectView();
+      } else if (v === 'question') {
+        els.headerTitle.textContent = `${activeSubject.name}`;
+        els.headerSubtitle.textContent = `${getModeLabel(store.selectedMode)} · ${store.selectedScope}`;
+        renderQuestionView();
+      } else if (v === 'summary') {
+        els.headerTitle.textContent = 'Resumen Final';
+        els.headerSubtitle.textContent = `${activeSubject.name} · ${getModeLabel(store.selectedMode)}`;
+        renderSummaryView();
+      }
+    }
+
+    /* =====================================================================
+       VISTA 1, 2 Y 3: ASIGNATURAS, INTERIOR DE ASIGNATURA Y MODOS
+       ===================================================================== */
+    function renderSubjectsView() {
+      if (!els.subjectsListContainer) return;
+      if (!Array.isArray(store.subjects) || store.subjects.length === 0) {
+        store.subjects = structuredClone(DEFAULT_SUBJECTS);
+      }
+      if (!Array.isArray(store.questions) || store.questions.length === 0) {
+        store.questions = structuredClone(DEFAULT_QUESTIONS);
+      }
+      els.subjectsListContainer.innerHTML = '';
+
+      store.subjects.forEach((subj) => {
+        const qCount = store.questions.filter((q) => q.subjectId === subj.id).length;
+        const wrongCount = store.questions.filter(
+          (q) => q.subjectId === subj.id && store.wrongQuestionIds.includes(q.id)
+        ).length;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'group tap-bounce w-full text-left bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-950/60 dark:via-teal-950/50 dark:to-cyan-950/60 rounded-3xl p-4 border border-emerald-200 dark:border-emerald-800/80 shadow-ios flex items-center justify-between gap-3 hover:border-emerald-400 dark:hover:border-emerald-600';
+        card.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200">
+                ${qCount} ${qCount === 1 ? 'pregunta' : 'preguntas'}
+              </span>
+              ${
+                wrongCount > 0
+                  ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
+                      ${wrongCount} falladas
+                    </span>`
+                  : ''
+              }
+            </div>
+            <h3 class="text-base font-extrabold text-emerald-950 dark:text-emerald-100 truncate">
+              ${escapeHtml(subj.name)}
+            </h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">
+              ${escapeHtml(subj.description || 'Asignatura configurada para test de Verdadero y Falso.')}
+            </p>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-emerald-600 dark:bg-emerald-500 text-white inline-flex items-center justify-center shrink-0 shadow-md ring-4 ring-emerald-100 dark:ring-emerald-900/60 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+            <svg class="block w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        `;
+
+        card.addEventListener('click', () => {
+          store.activeSubjectId = subj.id;
+          saveStore();
+          navigateTo('subjectHub');
+        });
+
+        els.subjectsListContainer.appendChild(card);
+      });
+    }
+
+    function renderSubjectHubView() {
+      const subj = getActiveSubject();
+      if (!subj) return;
+
+      const qCount = store.questions.filter((q) => q.subjectId === subj.id).length;
+      const wrongCount = getWrongQuestionsForSubject(subj.id).length;
+
+      els.hubSubjectName.textContent = subj.name;
+      els.hubSubjectDesc.textContent = subj.description || 'Repaso por bloques y test completo.';
+      els.hubSubjectStats.textContent = `${qCount} preguntas · ${wrongCount} falladas`;
+    }
+
+    function renderTestModesView() {
+      const subj = getActiveSubject();
+      const wrongCount = subj ? getWrongQuestionsForSubject(subj.id).length : store.wrongQuestionIds.length;
+      if (els.wrongCountBadge) {
+        els.wrongCountBadge.textContent = wrongCount > 0 ? `(${wrongCount})` : '(0)';
+      }
+    }
+
+    /* =====================================================================
+       VISTA 4: SELECTOR DE BLOQUES (1-6), GENERAL Y TEST COMPLETO
+       ===================================================================== */
+    function getQuestionsForScope(subjectId, scope) {
+      const subjQuestions = store.questions.filter((q) => q.subjectId === subjectId);
+      if (scope === 'Test Completo') {
+        return subjQuestions;
+      }
+      return subjQuestions.filter((q) => normalizeTopicLabel(q.topic) === scope);
+    }
+
+    function renderScopeSelectView() {
+      const subj = getActiveSubject();
+      els.scopeModePill.textContent = getModeLabel(store.selectedMode);
+      els.topicsGridContainer.innerHTML = '';
+      els.generalScopeContainer.innerHTML = '';
+      els.fullTestContainer.innerHTML = '';
+
+      const blockHints = {
+        'Bloque 1': 'Tema 1 · Test de repaso',
+        'Bloque 2': 'Tema 2 · Test de repaso',
+        'Bloque 3': 'Tema 4 · Test de repaso',
+        'Bloque 4': 'Tema 5 · Test de repaso',
+        'Bloque 5': 'Tema 6 · Test de repaso',
+        'Bloque 6': 'Tema 7 · Test de repaso',
+        'Bloque 7': 'Exámenes DERH (todo)'
+      };
+
+      BLOCKS_LIST.forEach((blockName) => {
+        const baseList = getQuestionsForScope(subj.id, blockName);
+        const count = store.selectedMode === 'wrong_only'
+          ? baseList.filter((q) => store.wrongQuestionIds.includes(q.id)).length
+          : baseList.length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tap-bounce w-full text-left p-3 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/80 dark:bg-gray-900/60 hover:border-blue-400 dark:hover:border-blue-600 flex items-center justify-between gap-2';
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-gray-900 dark:text-white truncate">${escapeHtml(blockName)}</div>
+            <div class="text-[10px] font-semibold text-gray-500 dark:text-gray-400">${escapeHtml(blockHints[blockName] || '')}</div>
+          </div>
+          <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white dark:bg-[#1C1C1E] text-blue-600 dark:text-blue-400 border border-gray-200/70 dark:border-gray-800 shrink-0">
+            ${count}
+          </span>
+        `;
+        btn.addEventListener('click', () => startTestSession(blockName));
+        els.topicsGridContainer.appendChild(btn);
+      });
+
+      const generalList = getQuestionsForScope(subj.id, 'General');
+      const generalCount = store.selectedMode === 'wrong_only'
+        ? generalList.filter((q) => store.wrongQuestionIds.includes(q.id)).length
+        : generalList.length;
+
+      const generalBtn = document.createElement('button');
+      generalBtn.type = 'button';
+      generalBtn.className = 'tap-bounce w-full text-left p-3 rounded-2xl border border-amber-200/90 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/25 hover:border-amber-400 flex items-center justify-between gap-2';
+      generalBtn.innerHTML = `
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-amber-950 dark:text-amber-200">General</div>
+          <div class="text-[11px] text-amber-800/80 dark:text-amber-300/80">General · Test de repaso</div>
+        </div>
+        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1C1C1E] text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 shrink-0">
+          ${generalCount}
+        </span>
+      `;
+      generalBtn.addEventListener('click', () => startTestSession('General'));
+      els.topicsGridContainer.appendChild(generalBtn);
+
+      const allSubjQuestions = store.questions.filter((q) => q.subjectId === subj.id);
+      const totalCount = store.selectedMode === 'wrong_only'
+        ? allSubjQuestions.filter((q) => store.wrongQuestionIds.includes(q.id)).length
+        : allSubjQuestions.length;
+
+      const fullKey = getFullTestKey(subj.id, store.selectedMode);
+      const fullEntry = store.fullTestProgress[fullKey];
+      const hasUnfinishedFullTest = Boolean(
+        fullEntry &&
+        !fullEntry.completed &&
+        Array.isArray(fullEntry.questionIds) &&
+        fullEntry.questionIds.length > 0 &&
+        Array.isArray(fullEntry.answeredIds) &&
+        fullEntry.answeredIds.length > 0 &&
+        Array.isArray(fullEntry.remainingIds) &&
+        fullEntry.remainingIds.length > 0
+      );
+
+      if (hasUnfinishedFullTest) {
+        const doneCount = fullEntry.answeredIds.length;
+        const leftCount = fullEntry.remainingIds.length;
+        const statusBanner = document.createElement('div');
+        statusBanner.className = 'p-3 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 space-y-2';
+        statusBanner.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+              Test Completo en curso
+            </span>
+            <span class="text-[11px] font-extrabold text-amber-900 dark:text-amber-200">
+              Hechas: ${doneCount} · Faltan: ${leftCount}
+            </span>
+          </div>
+          <p class="text-[11px] text-amber-900/80 dark:text-amber-200/80 leading-snug">
+            No se ha terminado ni enviado este test completo. Puedes continuar desde la siguiente pregunta o empezar de nuevo con otro orden aleatorio.
+          </p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button
+              id="btnContinueFullTest"
+              type="button"
+              class="tap-bounce w-full py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm"
+            >
+              Continuar
+            </button>
+            <button
+              id="btnRestartFullTest"
+              type="button"
+              class="tap-bounce w-full py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white dark:bg-[#1C1C1E] text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
+            >
+              Empezar de nuevo
+            </button>
+          </div>
+        `;
+        els.fullTestContainer.appendChild(statusBanner);
+
+        statusBanner.querySelector('#btnContinueFullTest').addEventListener('click', () => {
+          continueFullTestSession(fullKey);
+        });
+        statusBanner.querySelector('#btnRestartFullTest').addEventListener('click', () => {
+          startTestSession('Test Completo', { forceNewRandom: true });
+        });
+      }
+
+      const fullBtn = document.createElement('button');
+      fullBtn.type = 'button';
+      fullBtn.className = 'tap-bounce w-full text-left p-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-iosBtn flex items-center justify-between gap-3';
+      fullBtn.innerHTML = `
+        <div>
+          <div class="text-sm font-extrabold">Test Completo</div>
+          <div class="text-[11px] text-blue-100">Bloques 1–7 + General de ${escapeHtml(subj.name)}</div>
+        </div>
+        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/20 shrink-0">
+          ${totalCount} ${totalCount === 1 ? 'pregunta' : 'preguntas'}
+        </span>
+      `;
+      fullBtn.addEventListener('click', () => startTestSession('Test Completo', { forceNewRandom: true }));
+      els.fullTestContainer.appendChild(fullBtn);
+
+      if (store.selectedMode === 'instant_on_error' || store.selectedMode === 'end_grading') {
+        const examModelBtn = document.createElement('button');
+        examModelBtn.type = 'button';
+        examModelBtn.className = 'tap-bounce w-full text-left p-3.5 rounded-2xl border border-violet-200 dark:border-violet-800/70 bg-violet-50/80 dark:bg-violet-950/25 hover:border-violet-400 flex items-center justify-between gap-3';
+        examModelBtn.innerHTML = `
+          <div>
+            <div class="text-sm font-extrabold text-violet-950 dark:text-violet-200">Modelo de examen</div>
+            <div class="text-[11px] text-violet-800/80 dark:text-violet-300/80">12 preguntas aleatorias · ${escapeHtml(subj.name)}</div>
+          </div>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white dark:bg-[#1C1C1E] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 shrink-0">12 preguntas</span>
+        `;
+        examModelBtn.addEventListener('click', startExamModelSession);
+        els.fullTestContainer.appendChild(examModelBtn);
+      }
+    }
+
+    function startExamModelSession() {
+      const subj = getActiveSubject();
+      const pool = store.questions.filter((q) => q.subjectId === subj.id && Array.isArray(q.options) && q.options.length === 4);
+      if (pool.length < 12) {
+        showToast(`Solo hay ${pool.length} preguntas disponibles con 4 opciones.`, 'error');
+        return;
+      }
+      const selectedQuestions = shuffleArray(pool).slice(0, 12);
+      const shuffledOptionsByQId = {};
+      selectedQuestions.forEach((q) => {
+        // Se barajan los objetos completos para que cada respuesta y explicación
+        // permanezca vinculada a su afirmación.
+        shuffledOptionsByQId[q.id] = shuffleArray(q.options.map((opt, originalIndex) => ({ ...opt, _originalIndex: originalIndex })));
+      });
+      store.selectedScope = 'Modelo de examen';
+      store.session = {
+        questionIds: selectedQuestions.map((q) => q.id),
+        currentIndex: 0,
+        answersByQId: {},
+        lockedByQId: {},
+        shuffledOptionsByQId,
+        isExamModel: true,
+        lastSummary: null
+      };
+      saveStore();
+      navigateTo('question');
+    }
+
+    /* =====================================================================
+       VISTA 5: SESIÓN DE PREGUNTAS, RESPUESTAS V/F Y NAVEGACIÓN
+       ===================================================================== */
+    function continueFullTestSession(fullKey) {
+      const entry = store.fullTestProgress[fullKey];
+      if (!entry || !Array.isArray(entry.questionIds) || !entry.questionIds.length) {
+        startTestSession('Test Completo', { forceNewRandom: true });
+        return;
+      }
+
+      const validIds = entry.questionIds.filter((qId) => store.questions.some((q) => q.id === qId));
+      if (!validIds.length) {
+        startTestSession('Test Completo', { forceNewRandom: true });
+        return;
+      }
+
+      const answersByQId = structuredClone(entry.answersByQId || {});
+      const lockedByQId = structuredClone(entry.lockedByQId || {});
+
+      const lastAnsweredIdx = validIds.reduce((acc, qId, idx) => (
+        hasAnyAnswerForQuestion(qId, answersByQId) ? idx : acc
+      ), -1);
+
+      let targetIdx = typeof entry.currentIndex === 'number' ? entry.currentIndex : 0;
+      if (lastAnsweredIdx >= 0 && lastAnsweredIdx + 1 < validIds.length) {
+        targetIdx = lastAnsweredIdx + 1;
+      } else {
+        const firstRemaining = validIds.findIndex((qId) => !hasAnyAnswerForQuestion(qId, answersByQId));
+        if (firstRemaining >= 0) targetIdx = firstRemaining;
+      }
+      targetIdx = Math.max(0, Math.min(validIds.length - 1, targetIdx));
+
+      store.selectedScope = 'Test Completo';
+      store.session = {
+        questionIds: validIds,
+        currentIndex: targetIdx,
+        answersByQId,
+        lockedByQId,
+        lastSummary: null
+      };
+
+      saveStore();
+      navigateTo('question');
+    }
+
+    function startTestSession(scope, options = {}) {
+      const subj = getActiveSubject();
+      store.selectedScope = scope;
+
+      let pool = getQuestionsForScope(subj.id, scope);
+      if (store.selectedMode === 'wrong_only') {
+        const wrongSet = new Set(Array.from(new Set(store.wrongQuestionIds)));
+        pool = pool.filter((q) => wrongSet.has(q.id));
+      }
+
+      if (!pool.length) {
+        if (store.selectedMode === 'wrong_only') {
+          showToast(`No tienes preguntas falladas en "${scope}".`, 'info');
+        } else {
+          showToast(`No hay preguntas disponibles en "${scope}".`, 'error');
+        }
+        return;
+      }
+
+      const isFullTest = scope === 'Test Completo';
+      const fullKey = getFullTestKey(subj.id, store.selectedMode);
+      const existingFull = isFullTest ? store.fullTestProgress[fullKey] : null;
+
+      if (isFullTest && !options.forceNewRandom && existingFull && !existingFull.completed && Array.isArray(existingFull.questionIds) && existingFull.questionIds.length > 0) {
+        const validExisting = existingFull.questionIds.filter((id) => pool.some((p) => p.id === id));
+        if (validExisting.length > 0) {
+          continueFullTestSession(fullKey);
+          return;
+        }
+      }
+
+      const orderedPool = isFullTest ? shuffleArray(pool) : pool;
+      const shuffledOptionsByQId = {};
+
+      if (isFullTest) {
+        orderedPool.forEach((q) => {
+          shuffledOptionsByQId[q.id] = shuffleArray(q.options || []);
+        });
+      }
+
+      const questionIds = orderedPool.map((q) => q.id);
+
+      store.session = {
+        questionIds,
+        currentIndex: 0,
+        answersByQId: {},
+        lockedByQId: {},
+        shuffledOptionsByQId,
+        lastSummary: null
+      };
+
+      if (isFullTest) {
+        store.fullTestProgress[fullKey] = {
+          completed: false,
+          questionIds: questionIds.slice(),
+          shuffledOptionsByQId: structuredClone(shuffledOptionsByQId),
+          currentIndex: 0,
+          answeredIds: [],
+          remainingIds: questionIds.slice(),
+          answersByQId: {},
+          lockedByQId: {}
+        };
+      }
+
+      saveStore();
+      navigateTo('question');
+    }
+
+    function getQuestionOptions(q) {
+      if (!q || !Array.isArray(q.options)) return [];
+      const customList = store.session && store.session.shuffledOptionsByQId
+        ? store.session.shuffledOptionsByQId[q.id]
+        : null;
+      if (Array.isArray(customList) && customList.length === q.options.length) {
+        return customList;
+      }
+      return q.options;
+    }
+
+    function getCurrentQuestion() {
+      const qId = store.session.questionIds[store.session.currentIndex];
+      const q = store.questions.find((item) => item.id === qId) || null;
+      if (!q) return null;
+      return {
+        ...q,
+        options: getQuestionOptions(q)
+      };
+    }
+
+    function ensureQuestionAnswers(qId) {
+      const q = store.questions.find((item) => item.id === qId);
+      const expectedLen = q && Array.isArray(q.options) ? q.options.length : 4;
+      if (!Array.isArray(store.session.answersByQId[qId]) || store.session.answersByQId[qId].length !== expectedLen) {
+        store.session.answersByQId[qId] = Array(expectedLen).fill(null);
+      }
+      return store.session.answersByQId[qId];
+    }
+
+    function ensureQuestionLockedFlags(qId) {
+      const q = store.questions.find((item) => item.id === qId);
+      const expectedLen = q && Array.isArray(q.options) ? q.options.length : 4;
+      if (!Array.isArray(store.session.lockedByQId[qId]) || store.session.lockedByQId[qId].length !== expectedLen) {
+        store.session.lockedByQId[qId] = Array(expectedLen).fill(false);
+      }
+      return store.session.lockedByQId[qId];
+    }
+
+    function recordWrongQuestion(questionId) {
+      if (!questionId) return;
+      const uniqueWrongIds = Array.from(new Set(store.wrongQuestionIds));
+      if (!uniqueWrongIds.includes(questionId)) {
+        uniqueWrongIds.push(questionId);
+      }
+      store.wrongQuestionIds = uniqueWrongIds;
+    }
+
+    function removeWrongQuestion(questionId) {
+      if (!questionId) return;
+      store.wrongQuestionIds = Array.from(new Set(store.wrongQuestionIds)).filter((id) => id !== questionId);
+    }
+
+    function isQuestionAnsweredCorrectly(question, userAnswers) {
+      if (!question || !Array.isArray(question.options) || !Array.isArray(userAnswers)) {
+        return false;
+      }
+      if (userAnswers.length !== question.options.length) {
+        return false;
+      }
+      return question.options.every((opt, idx) => userAnswers[idx] === opt.answer);
+    }
+
+    function getWrongQuestionsForSubject(subjectId) {
+      const uniqueWrongIds = Array.from(new Set(store.wrongQuestionIds));
+      store.wrongQuestionIds = uniqueWrongIds;
+      const wrongSet = new Set(uniqueWrongIds);
+      return store.questions.filter((q) => q.subjectId === subjectId && wrongSet.has(q.id));
+    }
+
+    function handleSelectVF(optIdx, chosenVal) {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const answers = ensureQuestionAnswers(q.id);
+      const lockedFlags = ensureQuestionLockedFlags(q.id);
+
+      if (store.selectedMode === 'instant_on_error' && lockedFlags[optIdx]) {
+        showToast('Respuesta bloqueada tras el fallo en este modo.', 'info');
+        return;
+      }
+
+      // En "Corrección al enviar", volver a pulsar la misma opción la desmarca.
+      // El comportamiento de selección de los demás modos se mantiene igual.
+      if (store.selectedMode === 'end_grading' && answers[optIdx] === chosenVal) {
+        answers[optIdx] = null;
+      } else {
+        answers[optIdx] = chosenVal;
+      }
+
+      if (store.selectedMode === 'instant_on_error') {
+        if (chosenVal !== q.options[optIdx].answer) {
+          lockedFlags[optIdx] = true;
+          recordWrongQuestion(q.id);
+        } else if (isQuestionAnsweredCorrectly(q, answers) && !lockedFlags.some(Boolean)) {
+          removeWrongQuestion(q.id);
+        }
+      } else if (store.selectedMode === 'wrong_only' && isQuestionAnsweredCorrectly(q, answers)) {
+        removeWrongQuestion(q.id);
+      }
+
+      syncFullTestProgressFromSession();
+      saveStore();
+      renderQuestionView();
+    }
+
+    const neutralExplanationOpenByKey = {};
+
+    function renderQuestionView() {
+      const total = store.session.questionIds.length;
+      const idx = store.session.currentIndex;
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const answers = ensureQuestionAnswers(q.id);
+      const lockedFlags = ensureQuestionLockedFlags(q.id);
+      const showNeutralDropdowns = store.selectedMode === 'instant_on_error' || store.selectedMode === 'wrong_only';
+
+      els.qProgressText.textContent = `Pregunta ${idx + 1} de ${total}`;
+      els.qTopicBadge.textContent = normalizeTopicLabel(q.topic);
+      els.qModeBadge.textContent = getModeLabel(store.selectedMode);
+      els.qEnunciado.textContent = q.enunciado;
+
+      els.qOptionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, optIdx) => {
+        const chosen = answers[optIdx];
+        const isLocked = store.selectedMode === 'instant_on_error' && Boolean(lockedFlags[optIdx]);
+        const hasErrorFeedback = store.selectedMode === 'instant_on_error' && isLocked;
+
+        const row = document.createElement('div');
+        row.className = `rounded-2xl p-3 border transition ${
+          hasErrorFeedback
+            ? 'bg-rose-50/90 dark:bg-rose-950/35 border-rose-300 dark:border-rose-800'
+            : 'bg-white dark:bg-[#1C1C1E] border-gray-200/80 dark:border-gray-800 shadow-sm'
+        }`;
+
+        const vActive = chosen === 'V';
+        const fActive = chosen === 'F';
+
+        const vBtnClass = vActive
+          ? (hasErrorFeedback
+              ? 'bg-rose-600 text-white border-rose-600'
+              : 'bg-emerald-600 text-white border-emerald-600 shadow-sm')
+          : 'bg-gray-50 dark:bg-gray-900 text-emerald-700 dark:text-emerald-300 border-emerald-300/70 dark:border-emerald-800/70';
+
+        const fBtnClass = fActive
+          ? (hasErrorFeedback
+              ? 'bg-rose-600 text-white border-rose-600'
+              : 'bg-rose-600 text-white border-rose-600 shadow-sm')
+          : 'bg-gray-50 dark:bg-gray-900 text-rose-700 dark:text-rose-300 border-rose-300/70 dark:border-rose-800/70';
+
+        const explanationHtml = hasErrorFeedback
+          ? `
+            <div class="mt-2 pt-2 border-t border-rose-200/80 dark:border-rose-800/70 text-xs text-rose-900 dark:text-rose-200 space-y-0.5">
+              <div class="font-extrabold">
+                Has fallado · Respuesta correcta: ${escapeHtml(opt.answer)} (Bloqueada)
+              </div>
+              <p class="leading-relaxed">
+                ${escapeHtml(opt.explanation || 'Revisa este punto en el temario.')}
+              </p>
+            </div>
+          `
+          : '';
+
+        const dropdownKey = `${q.id}::${optIdx}`;
+        const isNeutralOpen = Boolean(neutralExplanationOpenByKey[dropdownKey]);
+        const neutralDropdownHtml = showNeutralDropdowns
+          ? `
+            <div class="mt-2">
+              <button
+                type="button"
+                data-dropdown-key="${escapeHtml(dropdownKey)}"
+                aria-expanded="${isNeutralOpen ? 'true' : 'false'}"
+                class="neutral-exp-toggle tap-bounce inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-gray-100 dark:bg-gray-800/90 text-gray-700 dark:text-gray-300 border border-gray-200/80 dark:border-gray-700"
+              >
+                <span>Explicación</span>
+                <span class="inline-block transition-transform duration-200 ${isNeutralOpen ? 'rotate-180' : 'rotate-0'}">▼</span>
+              </button>
+              <div class="${isNeutralOpen ? 'block' : 'hidden'} mt-1.5 p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900/80 border border-gray-200/70 dark:border-gray-800 text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
+                <span class="font-bold text-gray-900 dark:text-gray-100">Explicación:</span> ${escapeHtml(opt.explanation || 'Revisa este punto en el temario.')}
+              </div>
+            </div>
+          `
+          : '';
+
+        row.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+              <button
+                type="button"
+                data-opt="${optIdx}"
+                data-val="V"
+                ${isLocked ? 'aria-disabled="true"' : ''}
+                class="vf-option-btn tap-bounce w-10 h-10 rounded-xl border font-extrabold text-sm flex items-center justify-center leading-none ${vBtnClass} ${isLocked && !vActive ? 'opacity-45' : ''}"
+              >
+                V
+              </button>
+              <button
+                type="button"
+                data-opt="${optIdx}"
+                data-val="F"
+                ${isLocked ? 'aria-disabled="true"' : ''}
+                class="vf-option-btn tap-bounce w-10 h-10 rounded-xl border font-extrabold text-sm flex items-center justify-center leading-none ${fBtnClass} ${isLocked && !fActive ? 'opacity-45' : ''}"
+              >
+                F
+              </button>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium leading-snug text-gray-900 dark:text-gray-100">
+                ${escapeHtml(opt.text)}
+              </p>
+              ${explanationHtml}
+              ${neutralDropdownHtml}
+            </div>
+          </div>
+        `;
+
+        els.qOptionsContainer.appendChild(row);
+      });
+
+      els.qOptionsContainer.querySelectorAll('.vf-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const optIdx = Number(btn.getAttribute('data-opt'));
+          const val = btn.getAttribute('data-val');
+          handleSelectVF(optIdx, val);
+        });
+      });
+
+      els.qOptionsContainer.querySelectorAll('.neutral-exp-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-dropdown-key');
+          neutralExplanationOpenByKey[key] = !neutralExplanationOpenByKey[key];
+          renderQuestionView();
+        });
+      });
+
+      renderQuestionNavigation(idx, total);
+    }
+
+    function renderQuestionNavigation(idx, total) {
+      if (total <= 1) {
+        els.questionNavFooter.className = 'pt-2 grid grid-cols-1 gap-2.5';
+        els.questionNavFooter.innerHTML = `
+          <button
+            id="btnSubmitTest"
+            type="button"
+            class="tap-bounce w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-emerald-600 text-white shadow-sm hover:bg-emerald-700"
+          >
+            Enviar test
+          </button>
+        `;
+        document.getElementById('btnSubmitTest').addEventListener('click', submitTestAndShowSummary);
+        return;
+      }
+
+      if (idx === 0) {
+        els.questionNavFooter.className = 'pt-2 grid grid-cols-1 gap-2.5';
+        els.questionNavFooter.innerHTML = `
+          <button
+            id="btnNextQuestion"
+            type="button"
+            class="tap-bounce w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-blue-600 text-white shadow-iosBtn hover:bg-blue-700"
+          >
+            Siguiente →
+          </button>
+        `;
+        document.getElementById('btnNextQuestion').addEventListener('click', () => {
+          store.session.currentIndex = Math.min(total - 1, store.session.currentIndex + 1);
+          saveStore();
+          renderQuestionView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        return;
+      }
+
+      if (idx === total - 1) {
+        els.questionNavFooter.className = 'pt-2 grid grid-cols-2 gap-2.5';
+        els.questionNavFooter.innerHTML = `
+          <button
+            id="btnPrevQuestion"
+            type="button"
+            class="tap-bounce w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-white dark:bg-[#1C1C1E] text-gray-800 dark:text-gray-100 border border-gray-200/80 dark:border-gray-800 shadow-sm"
+          >
+            ← Anterior
+          </button>
+          <button
+            id="btnSubmitTest"
+            type="button"
+            class="tap-bounce w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-emerald-600 text-white shadow-sm hover:bg-emerald-700"
+          >
+            Enviar test
+          </button>
+        `;
+        document.getElementById('btnPrevQuestion').addEventListener('click', () => {
+          store.session.currentIndex = Math.max(0, store.session.currentIndex - 1);
+          saveStore();
+          renderQuestionView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('btnSubmitTest').addEventListener('click', submitTestAndShowSummary);
+        return;
+      }
+
+      els.questionNavFooter.className = 'pt-2 grid grid-cols-2 gap-2.5';
+      els.questionNavFooter.innerHTML = `
+        <button
+          id="btnPrevQuestion"
+          type="button"
+          class="tap-bounce w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-white dark:bg-[#1C1C1E] text-gray-800 dark:text-gray-100 border border-gray-200/80 dark:border-gray-800 shadow-sm"
+        >
+          ← Anterior
+        </button>
+        <button
+          id="btnNextQuestion"
+          type="button"
+          class="tap-bounce w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-blue-600 text-white shadow-iosBtn hover:bg-blue-700"
+        >
+          Siguiente →
+        </button>
+      `;
+      document.getElementById('btnPrevQuestion').addEventListener('click', () => {
+        store.session.currentIndex = Math.max(0, store.session.currentIndex - 1);
+        saveStore();
+        renderQuestionView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('btnNextQuestion').addEventListener('click', () => {
+        store.session.currentIndex = Math.min(total - 1, store.session.currentIndex + 1);
+        saveStore();
+        renderQuestionView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* =====================================================================
+       VISTA 6: ENVÍO Y RESUMEN FINAL EN UNA SOLA PANTALLA DESPLAZABLE
+       ===================================================================== */
+    function submitTestAndShowSummary() {
+      let totalStatements = 0;
+      let correctStatements = 0;
+      let examGrade = 0;
+      const failedItems = [];
+      const clearedWrongQuestions = [];
+
+      store.session.questionIds.forEach((qId, qPos) => {
+        const q = store.questions.find((item) => item.id === qId);
+        if (!q) return;
+
+        const answers = ensureQuestionAnswers(q.id);
+        const wrongOptions = [];
+        const displayedOptions = getQuestionOptions(q);
+        let correctInQuestion = 0;
+
+        displayedOptions.forEach((opt, optIdx) => {
+          totalStatements += 1;
+          const userAns = answers[optIdx];
+          if (userAns === opt.answer) {
+            correctStatements += 1;
+            correctInQuestion += 1;
+          } else {
+            wrongOptions.push({
+              optIndex: optIdx + 1,
+              text: opt.text,
+              userAns: userAns || 'Sin responder',
+              correctAns: opt.answer,
+              explanation: opt.explanation || 'Revisa este punto en el temario.'
+            });
+          }
+        });
+
+        if (store.session.isExamModel) {
+          if (correctInQuestion === 4) examGrade += 0.25;
+          else if (correctInQuestion === 3) examGrade += 0.15;
+        }
+
+        if (wrongOptions.length > 0) {
+          recordWrongQuestion(q.id);
+          failedItems.push({
+            questionNumber: qPos + 1,
+            topic: normalizeTopicLabel(q.topic),
+            enunciado: q.enunciado,
+            wrongOptions
+          });
+        } else if (store.selectedMode === 'wrong_only' || store.wrongQuestionIds.includes(q.id)) {
+          removeWrongQuestion(q.id);
+          clearedWrongQuestions.push({
+            questionNumber: qPos + 1,
+            topic: normalizeTopicLabel(q.topic),
+            enunciado: q.enunciado
+          });
+        }
+      });
+
+      store.session.lastSummary = {
+        correctStatements,
+        totalStatements,
+        failedCount: failedItems.length,
+        totalQuestions: store.session.questionIds.length,
+        isExamModel: Boolean(store.session.isExamModel),
+        examPoints: Math.round(examGrade * 100) / 100,
+        examGrade: Math.round((examGrade / 3) * 10 * 100) / 100,
+        failedItems,
+        clearedWrongQuestions
+      };
+
+      if (store.selectedScope === 'Test Completo') {
+        const subj = getActiveSubject();
+        const fullKey = getFullTestKey(subj ? subj.id : 'rrhh', store.selectedMode);
+        store.fullTestProgress[fullKey] = {
+          completed: true,
+          questionIds: [],
+          currentIndex: 0,
+          answeredIds: [],
+          remainingIds: [],
+          answersByQId: {},
+          lockedByQId: {}
+        };
+      }
+
+      saveStore();
+      navigateTo('summary');
+    }
+
+    function renderSummaryView() {
+      const summary = store.session.lastSummary;
+      if (!summary) {
+        els.summaryHeadline.textContent = 'Sin resumen disponible';
+        els.summaryFailedScheme.innerHTML = '';
+        return;
+      }
+
+      els.summaryScoreMain.textContent = `${summary.correctStatements}/${summary.totalStatements}`;
+
+      const clearedBanner = summary.clearedWrongQuestions && summary.clearedWrongQuestions.length > 0
+        ? `
+          <div class="rounded-2xl p-3 bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs space-y-1">
+            <div class="font-extrabold">
+              Eliminadas de falladas (${summary.clearedWrongQuestions.length}):
+            </div>
+            <p class="leading-relaxed">
+              ${summary.clearedWrongQuestions.map((c) => `Pregunta ${c.questionNumber} (${escapeHtml(c.topic)})`).join(' · ')}
+            </p>
+          </div>
+        `
+        : '';
+
+      const examGradeBanner = summary.isExamModel
+        ? `<div class="rounded-2xl p-3.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 text-violet-950 dark:text-violet-200"><div class="text-[10px] font-extrabold uppercase tracking-wider">Nota del examen</div><div class="text-2xl font-black mt-0.5">${summary.examPoints.toFixed(2).replace('.', ',')}/3 = ${summary.examGrade.toFixed(2).replace('.', ',')}</div></div>`
+        : '';
+
+      if (summary.failedItems.length === 0) {
+        els.summaryHeadline.textContent = '¡Pleno! No has fallado ninguna pregunta';
+        els.summarySubheadline.textContent = `Has acertado las ${summary.totalStatements} afirmaciones de ${summary.totalQuestions} ${summary.totalQuestions === 1 ? 'pregunta' : 'preguntas'}.`;
+        els.summaryFailedScheme.innerHTML = `
+          ${examGradeBanner}
+          ${clearedBanner}
+          <div class="rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs font-semibold">
+            Excelente trabajo. En este envío no se ha registrado ninguna pregunta fallada.
+          </div>
+        `;
+        return;
+      }
+
+      els.summaryHeadline.textContent = `Preguntas falladas: ${summary.failedItems.length} de ${summary.totalQuestions}`;
+      els.summarySubheadline.textContent = 'Esquema sencillo en una sola vista. Desliza hacia abajo si hay más contenido.';
+
+      const schemeBullets = summary.failedItems
+        .map(
+          (item) =>
+            `<li class="text-xs font-bold text-rose-800 dark:text-rose-200">• Pregunta ${item.questionNumber} (${escapeHtml(item.topic)}) — ${item.wrongOptions.length} ${item.wrongOptions.length === 1 ? 'fallo' : 'fallos'}</li>`
+        )
+        .join('');
+
+      const detailedCards = summary.failedItems
+        .map((item) => {
+          const optHtml = item.wrongOptions
+            .map(
+              (w) => `
+                <div class="mt-2 p-2.5 rounded-xl bg-white dark:bg-[#1C1C1E] border border-rose-200/80 dark:border-rose-900/60 space-y-1">
+                  <p class="text-xs font-semibold text-gray-900 dark:text-gray-100">
+                    Afirmación ${w.optIndex}: ${escapeHtml(w.text)}
+                  </p>
+                  <div class="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    Tu marca: ${escapeHtml(w.userAns)} · Correcta: ${escapeHtml(w.correctAns)}
+                  </div>
+                  <p class="text-[11px] text-gray-600 dark:text-gray-300 leading-relaxed">
+                    ${escapeHtml(w.explanation)}
+                  </p>
+                </div>
+              `
+            )
+            .join('');
+
+          return `
+            <article class="rounded-2xl p-3.5 bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-900/60">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-extrabold text-rose-700 dark:text-rose-300">
+                  Pregunta ${item.questionNumber} · ${escapeHtml(item.topic)}
+                </span>
+              </div>
+              <p class="text-xs font-bold text-gray-900 dark:text-white leading-snug">
+                ${escapeHtml(item.enunciado)}
+              </p>
+              ${optHtml}
+            </article>
+          `;
+        })
+        .join('');
+
+      els.summaryFailedScheme.innerHTML = `
+        ${examGradeBanner}
+        ${clearedBanner}
+        <div class="rounded-2xl p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+            Esquema de preguntas falladas
+          </div>
+          <ul class="space-y-1">
+            ${schemeBullets}
+          </ul>
+        </div>
+        <div class="space-y-2.5">
+          ${detailedCards}
+        </div>
+      `;
+
+      if (els.summaryScrollContainer) {
+        els.summaryScrollContainer.scrollTop = 0;
+      }
+    }
+
+    /* =====================================================================
+       MODAL GESTOR DE PREGUNTAS Y ASIGNATURAS
+       ===================================================================== */
+    function switchManagerTab(tab) {
+      const qBtn = els.tabManagerQuestions;
+      const fBtn = els.tabManagerForm;
+      const sBtn = els.tabManagerSubjects;
+
+      [qBtn, fBtn, sBtn].forEach((b) => {
+        b.className = 'flex-1 py-2 px-2.5 rounded-xl text-xs font-bold bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 transition';
+      });
+
+      els.viewManagerQuestions.classList.add('hidden');
+      els.questionForm.classList.add('hidden');
+      els.viewManagerSubjects.classList.add('hidden');
+
+      if (tab === 'form') {
+        fBtn.className = 'flex-1 py-2 px-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition';
+        els.questionForm.classList.remove('hidden');
+      } else if (tab === 'subjects') {
+        sBtn.className = 'flex-1 py-2 px-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition';
+        els.viewManagerSubjects.classList.remove('hidden');
+        renderManagerSubjectsList();
+      } else {
+        qBtn.className = 'flex-1 py-2 px-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition';
+        els.viewManagerQuestions.classList.remove('hidden');
+        renderManagerQuestionsList();
+      }
+    }
+
+    function openManagerModal(tab = 'questions', editQuestion = null) {
+      populateSubjectSelects();
+      switchManagerTab(tab);
+
+      if (editQuestion) {
+        switchManagerTab('form');
+        els.editQuestionId.value = editQuestion.id;
+        els.formSubjectSelect.value = editQuestion.subjectId;
+        els.formTopicSelect.value = normalizeTopicLabel(editQuestion.topic);
+        els.inputEnunciado.value = editQuestion.enunciado;
+        renderQuestionFormOptions(editQuestion.options);
+      } else {
+        resetQuestionForm();
+      }
+
+      renderManagerQuestionsList();
+      renderManagerSubjectsList();
+      els.managerModal.classList.remove('hidden');
+    }
+
+    function closeManagerModal() {
+      els.managerModal.classList.add('hidden');
+      renderApp();
+    }
+
+    function populateSubjectSelects() {
+      const activeId = store.activeSubjectId || store.subjects[0].id;
+
+      els.filterManagerSubject.innerHTML =
+        `<option value="ALL">Todas las asignaturas</option>` +
+        store.subjects
+          .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`)
+          .join('');
+      els.filterManagerSubject.value = activeId;
+
+      els.formSubjectSelect.innerHTML = store.subjects
+        .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`)
+        .join('');
+      els.formSubjectSelect.value = activeId;
+    }
+
+    function renderQuestionFormOptions(existingOptions = null) {
+      els.formOptionsContainer.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const opt = existingOptions && existingOptions[i]
+          ? existingOptions[i]
+          : { text: '', answer: i % 2 === 0 ? 'V' : 'F', explanation: '' };
+
+        const box = document.createElement('div');
+        box.className = 'bg-white dark:bg-[#1C1C1E] rounded-2xl p-3.5 border border-gray-200/80 dark:border-gray-800 space-y-2';
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-gray-700 dark:text-gray-200">Respuesta / Afirmación ${i + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold cursor-pointer">
+                <input type="radio" name="optAns_${i}" value="V" ${opt.answer === 'V' ? 'checked' : ''} class="accent-emerald-600" />
+                V
+              </label>
+              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold cursor-pointer">
+                <input type="radio" name="optAns_${i}" value="F" ${opt.answer === 'F' ? 'checked' : ''} class="accent-rose-600" />
+                F
+              </label>
+            </div>
+          </div>
+          <input
+            type="text"
+            id="optText_${i}"
+            required
+            value="${escapeHtml(opt.text)}"
+            placeholder="Texto de la afirmación ${i + 1}..."
+            class="w-full rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <input
+            type="text"
+            id="optExp_${i}"
+            value="${escapeHtml(opt.explanation)}"
+            placeholder="Información del temario si se falla esta respuesta..."
+            class="w-full rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 px-3 py-1.5 text-xs text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        `;
+        els.formOptionsContainer.appendChild(box);
+      }
+    }
+
+    function resetQuestionForm() {
+      els.editQuestionId.value = '';
+      els.formSubjectSelect.value = store.activeSubjectId || store.subjects[0].id;
+      els.formTopicSelect.value = 'Bloque 1';
+      els.inputEnunciado.value = '';
+      renderQuestionFormOptions(null);
+    }
+
+    function renderManagerQuestionsList() {
+      const filterSub = els.filterManagerSubject.value || 'ALL';
+      const filtered = filterSub === 'ALL'
+        ? store.questions
+        : store.questions.filter((q) => q.subjectId === filterSub);
+
+      els.managerCountBadge.textContent = String(filtered.length);
+      els.questionsListContainer.innerHTML = '';
+
+      if (!filtered.length) {
+        els.questionsListContainer.innerHTML = `
+          <div class="bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 text-center border border-gray-200/80 dark:border-gray-800">
+            <p class="text-sm font-semibold text-gray-500 dark:text-gray-400">No hay preguntas en este filtro.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((q, index) => {
+        const subj = store.subjects.find((s) => s.id === q.subjectId);
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-[#1C1C1E] rounded-2xl p-3.5 border border-gray-200/80 dark:border-gray-800 space-y-2';
+
+        const optsSummary = q.options
+          .map(
+            (o, idx) => `
+              <li class="text-xs text-gray-600 dark:text-gray-300 flex items-start gap-1.5">
+                <span class="font-extrabold ${o.answer === 'V' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">[${o.answer}]</span>
+                <span class="line-clamp-1">${idx + 1}. ${escapeHtml(o.text)}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+                  ${escapeHtml(normalizeTopicLabel(q.topic))}
+                </span>
+                <span class="text-[10px] font-semibold text-gray-500 dark:text-gray-400">
+                  ${escapeHtml(subj ? subj.name : q.subjectId)}
+                </span>
+              </div>
+              <p class="text-sm font-bold text-gray-900 dark:text-white leading-snug">
+                ${index + 1}. ${escapeHtml(q.enunciado)}
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-edit-id="${escapeHtml(q.id)}"
+                class="btn-edit-q tap-bounce px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300"
+              >
+                Editar
+              </button>
+              <button
+                type="button"
+                data-del-id="${escapeHtml(q.id)}"
+                class="btn-del-q tap-bounce px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300"
+              >
+                Borrar
+              </button>
+            </div>
+          </div>
+          <ul class="space-y-1 pt-1 border-t border-gray-100 dark:border-gray-800">
+            ${optsSummary}
+          </ul>
+        `;
+
+        els.questionsListContainer.appendChild(card);
+      });
+
+      els.questionsListContainer.querySelectorAll('.btn-edit-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-edit-id');
+          const found = store.questions.find((item) => item.id === id);
+          if (found) openManagerModal('form', found);
+        });
+      });
+
+      els.questionsListContainer.querySelectorAll('.btn-del-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-id');
+          store.questions = store.questions.filter((item) => item.id !== id);
+          store.wrongQuestionIds = store.wrongQuestionIds.filter((wId) => wId !== id);
+          saveStore();
+          renderManagerQuestionsList();
+          showToast('Pregunta eliminada.', 'info');
+        });
+      });
+    }
+
+    function renderManagerSubjectsList() {
+      els.managerSubjectsList.innerHTML = '';
+      store.subjects.forEach((subj) => {
+        const count = store.questions.filter((q) => q.subjectId === subj.id).length;
+        const row = document.createElement('div');
+        row.className = 'bg-white dark:bg-[#1C1C1E] rounded-2xl p-3.5 border border-gray-200/80 dark:border-gray-800 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div>
+            <div class="text-sm font-bold text-gray-900 dark:text-white">${escapeHtml(subj.name)}</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">${count} preguntas · ${escapeHtml(subj.description || 'Asignatura personalizada')}</div>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+            ${subj.id === 'rrhh' ? 'Base' : 'Añadida'}
+          </span>
+        `;
+        els.managerSubjectsList.appendChild(row);
+      });
+    }
+
+    function handleSaveQuestionForm(e) {
+      e.preventDefault();
+
+      const subjectId = els.formSubjectSelect.value || 'rrhh';
+      const topic = normalizeTopicLabel(els.formTopicSelect.value || 'Bloque 1');
+      const enunciado = els.inputEnunciado.value.trim();
+
+      if (!enunciado) {
+        showToast('Escribe el enunciado de la pregunta.', 'error');
+        return;
+      }
+
+      const options = [];
+      for (let i = 0; i < 4; i++) {
+        const textEl = document.getElementById(`optText_${i}`);
+        const expEl = document.getElementById(`optExp_${i}`);
+        const checkedRadio = document.querySelector(`input[name="optAns_${i}"]:checked`);
+
+        const text = textEl ? textEl.value.trim() : '';
+        const explanation = expEl ? expEl.value.trim() : '';
+        const answer = checkedRadio ? checkedRadio.value : 'V';
+
+        if (!text) {
+          showToast(`Completa el texto de la afirmación ${i + 1}.`, 'error');
+          return;
+        }
+
+        options.push({
+          text,
+          answer,
+          explanation: explanation || `Repaso de ${topic} (${answer === 'V' ? 'Verdadera' : 'Falsa'}).`
+        });
+      }
+
+      const existingId = els.editQuestionId.value;
+      if (existingId) {
+        store.questions = store.questions.map((q) =>
+          q.id === existingId ? { ...q, subjectId, topic, enunciado, options } : q
+        );
+        showToast('Pregunta actualizada.', 'success');
+      } else {
+        const newQ = {
+          id: `${subjectId}-q-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          subjectId,
+          topic,
+          enunciado,
+          options
+        };
+        store.questions.push(newQ);
+        showToast('Nueva pregunta añadida.', 'success');
+      }
+
+      saveStore();
+      resetQuestionForm();
+      switchManagerTab('questions');
+    }
+
+    function handleCreateSubject(e) {
+      e.preventDefault();
+      const name = els.inputNewSubjectName.value.trim();
+      const desc = els.inputNewSubjectDesc.value.trim();
+      if (!name) return;
+
+      const slugBase = name
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'asignatura';
+
+      const id = `${slugBase}-${Date.now().toString(36).slice(-4)}`;
+      store.subjects.push({
+        id,
+        name,
+        description: desc || `Asignatura ${name} configurada para test V/F.`
+      });
+
+      els.inputNewSubjectName.value = '';
+      els.inputNewSubjectDesc.value = '';
+      saveStore();
+      populateSubjectSelects();
+      renderManagerSubjectsList();
+      showToast(`Asignatura "${name}" creada.`, 'success');
+    }
+
+    function resetWrongHistory() {
+      store.wrongQuestionIds = [];
+      saveStore();
+      showToast('Historial de preguntas falladas limpiado.', 'info');
+      renderApp();
+    }
+
+    /* =====================================================================
+       EVENTOS GLOBALES E INICIALIZACIÓN
+       ===================================================================== */
+    function bindEvents() {
+      els.btnHeaderBack.addEventListener('click', handleBackButton);
+
+      els.btnQuickAddSubject.addEventListener('click', () => {
+        openManagerModal('subjects');
+      });
+
+      els.btnEnterExamReview.addEventListener('click', () => {
+        navigateTo('testModes');
+      });
+
+      document.querySelectorAll('.mode-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-mode');
+          store.selectedMode = mode;
+          saveStore();
+          navigateTo('scopeSelect');
+        });
+      });
+
+      els.btnResetWrongHistory.addEventListener('click', resetWrongHistory);
+      els.btnResetWrongHistoryManager.addEventListener('click', resetWrongHistory);
+
+      els.btnSummaryRetry.addEventListener('click', () => {
+        startTestSession(store.selectedScope, { forceNewRandom: true });
+      });
+
+      els.btnSummaryHub.addEventListener('click', () => {
+        navigateTo('subjectHub');
+      });
+
+      els.btnOpenManager.addEventListener('click', () => openManagerModal('questions'));
+      els.btnCloseManager.addEventListener('click', closeManagerModal);
+      els.managerModal.addEventListener('click', (e) => {
+        if (e.target === els.managerModal) closeManagerModal();
+      });
+
+      els.tabManagerQuestions.addEventListener('click', () => switchManagerTab('questions'));
+      els.tabManagerForm.addEventListener('click', () => {
+        resetQuestionForm();
+        switchManagerTab('form');
+      });
+      els.tabManagerSubjects.addEventListener('click', () => switchManagerTab('subjects'));
+
+      els.filterManagerSubject.addEventListener('change', renderManagerQuestionsList);
+      els.btnCancelEdit.addEventListener('click', () => {
+        resetQuestionForm();
+        switchManagerTab('questions');
+      });
+      els.questionForm.addEventListener('submit', handleSaveQuestionForm);
+      els.newSubjectForm.addEventListener('submit', handleCreateSubject);
+
+      els.btnRestoreDefaults.addEventListener('click', () => {
+        store.subjects = structuredClone(DEFAULT_SUBJECTS);
+        store.questions = structuredClone(DEFAULT_QUESTIONS);
+        store.wrongQuestionIds = [];
+        store.activeSubjectId = 'rrhh';
+        saveStore();
+        populateSubjectSelects();
+        renderManagerQuestionsList();
+        renderManagerSubjectsList();
+        showToast('Preguntas base de RRHH restauradas.', 'success');
+      });
+
+      els.btnInstallGuide.addEventListener('click', () => els.installModal.classList.remove('hidden'));
+      els.btnCloseInstall.addEventListener('click', () => els.installModal.classList.add('hidden'));
+      els.btnGotItInstall.addEventListener('click', () => els.installModal.classList.add('hidden'));
+      els.installModal.addEventListener('click', (e) => {
+        if (e.target === els.installModal) els.installModal.classList.add('hidden');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      cacheElements();
+      loadStore();
+      bindEvents();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
