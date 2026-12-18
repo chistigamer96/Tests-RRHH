@@ -2985,7 +2985,13 @@
         if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
           store.subjects = parsed.subjects.map((subj) => ({
             ...subj,
-            year: subj.year || (subj.id === 'rrhh' ? '3' : '3')
+            // Mantener cada asignatura en su curso, aunque el almacenamiento local
+            // conserve una asignación antigua o incorrecta.
+            year: subj.id === 'rrhh'
+              ? '3'
+              : subj.id === 'auditoria-sociolaboral'
+                ? '4'
+                : (subj.year || '3')
           }));
           if (!store.subjects.some((subj) => subj.id === 'auditoria-sociolaboral')) {
             store.subjects.push(structuredClone(DEFAULT_SUBJECTS.find((subj) => subj.id === 'auditoria-sociolaboral')));
