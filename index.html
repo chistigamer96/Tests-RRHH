@@ -76,6 +76,32 @@
       animation: fadeSlideUp 0.22s ease-out;
     }
 
+    .swipe-back-underlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #e8e8ed;
+      transition: opacity 80ms linear;
+    }
+
+    .swipe-back-underlay-shell {
+      width: min(100%, 48rem);
+      height: 100%;
+      margin: 0 auto;
+      padding: max(0.75rem, env(safe-area-inset-top)) 0 max(1rem, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      background: #F2F2F7;
+      overflow: hidden;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .swipe-back-underlay, .swipe-back-underlay-shell { background: #000; }
+    }
+
     /* En iPhone se mantiene el ancho compacto actual; en tablets (iPad) se amplía,
        y al girarlo en horizontal ocupa más ancho disponible con armonía */
     .responsive-app-shell {
@@ -3175,46 +3201,200 @@
       let startX = 0;
       let startY = 0;
       let tracking = false;
+      let dragging = false;
+      let activeView = null;
+      let activeHeader = null;
+      let underlay = null;
+      let width = window.innerWidth;
+      let currentX = 0;
+      let previousViewName = null;
+      let activeViewOriginalStyle = null;
+      let activeHeaderOriginalStyle = null;
 
-      document.addEventListener('touchstart', (event) => {
-        if (event.touches.length !== 1) {
-          tracking = false;
-          return;
+      const viewIds = {
+        years: 'viewYears', subjects: 'viewSubjects', subjectHub: 'viewSubjectHub',
+        testModes: 'viewTestModes', scopeSelect: 'viewScopeSelect',
+        question: 'viewQuestion', summary: 'viewSummary'
+      };
+
+      function getVisibleView() {
+        const id = viewIds[store.currentView];
+        return id ? document.getElementById(id) : null;
+      }
+
+      function createPreviousUnderlay() {
+        if (!store.navigationHistory.length) return null;
+        previousViewName = store.navigationHistory[store.navigationHistory.length - 1];
+        const previousId = viewIds[previousViewName];
+        if (!previousId) return null;
+
+        // Renderizar momentáneamente la vista anterior para que la copia refleje
+        // su contenido más reciente, sin cambiar el estado de navegación real.
+        const actualViewName = store.currentView;
+        store.currentView = previousViewName;
+        renderApp();
+        const previousNode = document.getElementById(previousId);
+        const previousClone = previousNode ? previousNode.cloneNode(true) : null;
+        const headerClone = document.querySelector('#appShell > header').cloneNode(true);
+        store.currentView = actualViewName;
+        renderApp();
+        if (!previousClone) return null;
+
+        underlay = document.createElement('div');
+        underlay.className = 'swipe-back-underlay';
+        underlay.setAttribute('aria-hidden', 'true');
+
+        const shell = document.createElement('div');
+        shell.className = 'swipe-back-underlay-shell';
+        headerClone.classList.remove('sticky', 'top-0', 'z-20');
+        headerClone.style.position = 'relative';
+        headerClone.style.top = 'auto';
+        headerClone.style.zIndex = '1';
+        headerClone.querySelectorAll('button').forEach(button => button.setAttribute('tabindex', '-1'));
+        previousClone.classList.remove('hidden', 'animate-card');
+        previousClone.style.display = 'flex';
+        previousClone.style.position = 'relative';
+        previousClone.style.flex = '1 1 auto';
+        previousClone.style.minHeight = '0';
+        previousClone.style.overflow = 'hidden';
+        previousClone.querySelectorAll('button, input, select, textarea').forEach(control => {
+          control.setAttribute('tabindex', '-1');
+          control.style.pointerEvents = 'none';
+        });
+        shell.appendChild(headerClone);
+        shell.appendChild(previousClone);
+        underlay.appendChild(shell);
+        document.body.appendChild(underlay);
+        return underlay;
+      }
+
+      function clearSwipeStyles() {
+        if (activeView) {
+          if (activeViewOriginalStyle === null) activeView.removeAttribute('style');
+          else activeView.setAttribute('style', activeViewOriginalStyle);
         }
-
-        const target = event.target;
-        if (target.closest('input, textarea, select, [contenteditable="true"]')) {
-          tracking = false;
-          return;
+        if (activeHeader) {
+          if (activeHeaderOriginalStyle === null) activeHeader.removeAttribute('style');
+          else activeHeader.setAttribute('style', activeHeaderOriginalStyle);
         }
+        if (underlay) underlay.remove();
+        underlay = null;
+        activeView = null;
+        activeHeader = null;
+        activeViewOriginalStyle = null;
+        activeHeaderOriginalStyle = null;
+        dragging = false;
+        currentX = 0;
+      }
 
-        startX = event.touches[0].clientX;
-        startY = event.touches[0].clientY;
-        // Igual que el gesto de volver de iOS: comenzar cerca del borde izquierdo.
-        tracking = startX <= 45;
-      }, { passive: true });
-
-      document.addEventListener('touchend', (event) => {
-        if (!tracking || !event.changedTouches.length) return;
-        tracking = false;
-
-        const endX = event.changedTouches[0].clientX;
-        const endY = event.changedTouches[0].clientY;
-        const deltaX = endX - startX;
-        const deltaY = Math.abs(endY - startY);
-
-        // Evita confundir el desplazamiento vertical de la página con volver atrás.
-        if (deltaX >= 75 && deltaX > deltaY * 1.25) {
-          const managerOpen = !els.managerModal.classList.contains('hidden');
-          const installOpen = !els.installModal.classList.contains('hidden');
-          if (!managerOpen && !installOpen && store.currentView !== 'years') {
+      function animateBack(complete) {
+        if (!dragging || !activeView) return;
+        const destination = complete ? width : 0;
+        const duration = complete ? 190 : 220;
+        activeView.style.transition = `transform ${duration}ms cubic-bezier(.22,1,.36,1), border-radius ${duration}ms ease, box-shadow ${duration}ms ease`;
+        activeHeader.style.transition = `transform ${duration}ms cubic-bezier(.22,1,.36,1), box-shadow ${duration}ms ease`;
+        activeView.style.transform = `translate3d(${destination}px,0,0)`;
+        activeHeader.style.transform = `translate3d(${destination}px,0,0)`;
+        if (underlay) underlay.style.opacity = complete ? '1' : '0';
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          activeView?.removeEventListener('transitionend', finish);
+          clearSwipeStyles();
+          if (complete) {
             handleBackButton();
           }
+        };
+        activeView.addEventListener('transitionend', finish, { once: true });
+        // Respaldo por si el navegador no dispara transitionend.
+        window.setTimeout(finish, duration + 60);
+      }
+
+      document.addEventListener('touchstart', (event) => {
+        if (event.touches.length !== 1 || store.currentView === 'years') {
+          tracking = false;
+          return;
         }
+        const target = event.target;
+        if (target.closest('input, textarea, select, [contenteditable="true"], .no-swipe-back')) {
+          tracking = false;
+          return;
+        }
+        const managerOpen = !els.managerModal.classList.contains('hidden');
+        const installOpen = !els.installModal.classList.contains('hidden');
+        if (managerOpen || installOpen) {
+          tracking = false;
+          return;
+        }
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+        tracking = startX <= 34 && store.navigationHistory.length > 0;
+        dragging = false;
+        currentX = 0;
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (event) => {
+        if (!tracking || !event.touches.length) return;
+        const touch = event.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+        if (!dragging) {
+          if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+            tracking = false;
+            return;
+          }
+          if (dx < 7 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+          activeView = getVisibleView();
+          activeHeader = document.querySelector('#appShell > header');
+          activeViewOriginalStyle = activeView ? activeView.getAttribute('style') : null;
+          activeHeaderOriginalStyle = activeHeader ? activeHeader.getAttribute('style') : null;
+          if (!activeView || !activeHeader || !createPreviousUnderlay()) {
+            tracking = false;
+            clearSwipeStyles();
+            return;
+          }
+          dragging = true;
+          width = window.innerWidth;
+          activeView.style.willChange = 'transform';
+          activeView.style.position = 'relative';
+          activeView.style.zIndex = '30';
+          activeView.style.background = getComputedStyle(document.body).backgroundColor;
+          activeView.style.boxShadow = '-12px 0 34px rgba(0,0,0,.18)';
+          activeView.style.borderRadius = '18px 0 0 18px';
+          activeView.style.overflow = 'hidden';
+          activeHeader.style.willChange = 'transform';
+          activeHeader.style.position = 'relative';
+          activeHeader.style.zIndex = '31';
+          activeHeader.style.boxShadow = '-8px 0 24px rgba(0,0,0,.12)';
+          underlay.style.opacity = '1';
+        }
+        if (dragging) {
+          event.preventDefault();
+          currentX = Math.max(0, Math.min(width, dx));
+          activeView.style.transition = 'none';
+          activeHeader.style.transition = 'none';
+          activeView.style.transform = `translate3d(${currentX}px,0,0)`;
+          activeHeader.style.transform = `translate3d(${currentX}px,0,0)`;
+          activeView.style.borderTopLeftRadius = `${Math.max(0, 18 - currentX * .04)}px`;
+          if (underlay) underlay.style.opacity = String(Math.min(1, .72 + currentX / width * .28));
+        }
+      }, { passive: false });
+
+      document.addEventListener('touchend', (event) => {
+        if (!tracking && !dragging) return;
+        tracking = false;
+        if (!dragging || !event.changedTouches.length) return;
+        const endX = event.changedTouches[0].clientX;
+        const endY = event.changedTouches[0].clientY;
+        const dx = endX - startX;
+        const dy = Math.abs(endY - startY);
+        animateBack(dx >= Math.max(105, width * .28) && dx > dy * 1.15);
       }, { passive: true });
 
       document.addEventListener('touchcancel', () => {
         tracking = false;
+        if (dragging) animateBack(false);
       }, { passive: true });
     }
 
@@ -3582,6 +3762,7 @@
         return;
       }
       const selectedQuestions = shuffleArray(pool).slice(0, examQuestionCount);
+      resetCorrectAnswerLocks();
       const shuffledOptionsByQId = {};
       selectedQuestions.forEach((q) => {
         // Se barajan los objetos completos para que cada respuesta y explicación
@@ -3689,6 +3870,8 @@
 
       const questionIds = orderedPool.map((q) => q.id);
 
+      // Cada test nuevo empieza sin bloqueos de aciertos de sesiones anteriores.
+      resetCorrectAnswerLocks();
       store.session = {
         questionIds,
         currentIndex: 0,
@@ -3795,6 +3978,7 @@
       const answers = ensureQuestionAnswers(q.id);
       const lockedFlags = ensureQuestionLockedFlags(q.id);
       if (store.selectedMode === 'instant_on_error' && lockedFlags.some(Boolean)) return;
+      if (q.subjectId === 'auditoria-sociolaboral' && store.selectedMode === 'instant_on_error' && correctAnswerLockedById[q.id]) return;
       answers.fill(null);
       answers[optIdx] = 'selected';
       const isCorrect = Boolean(q.options[optIdx] && q.options[optIdx].answer);
@@ -3804,6 +3988,7 @@
           recordWrongQuestion(q.id);
         } else {
           removeWrongQuestion(q.id);
+          if (q.subjectId === 'auditoria-sociolaboral') correctAnswerLockedById[q.id] = true;
         }
       } else if (store.selectedMode === 'wrong_only' && isCorrect) {
         removeWrongQuestion(q.id);
@@ -3851,6 +4036,13 @@
 
     const neutralExplanationOpenByKey = {};
     const preAnswerExplanationOpenById = {};
+    const correctAnswerLockedById = {};
+
+    function resetCorrectAnswerLocks() {
+      Object.keys(correctAnswerLockedById).forEach((questionId) => {
+        delete correctAnswerLockedById[questionId];
+      });
+    }
 
     function renderQuestionView() {
       const total = store.session.questionIds.length;
@@ -3872,6 +4064,7 @@
       if (q.questionType === 'single') {
         const selectedIndex = answers.findIndex((value) => value === 'selected');
         const failedInstant = store.selectedMode === 'instant_on_error' && lockedFlags.some(Boolean);
+        const correctInstantLocked = q.subjectId === 'auditoria-sociolaboral' && store.selectedMode === 'instant_on_error' && Boolean(correctAnswerLockedById[q.id]);
 
         // En Auditoría Sociolaboral, permite consultar la explicación antes de responder
         // únicamente en el modo de corrección automática al fallar.
@@ -3900,14 +4093,14 @@
           const isSelected = selectedIndex === optIdx;
           const row = document.createElement('button');
           row.type = 'button';
-          row.disabled = failedInstant;
-          row.className = `w-full text-left rounded-2xl p-3.5 border flex items-start gap-3 transition ${isSelected ? (failedInstant ? 'border-rose-400 bg-rose-50 dark:bg-rose-950/30' : 'border-blue-500 bg-blue-50 dark:bg-blue-950/30') : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-[#1C1C1E]'} ${failedInstant && !isSelected ? 'opacity-55' : ''}`;
+          row.disabled = failedInstant || correctInstantLocked;
+          row.className = `w-full text-left rounded-2xl p-3.5 border flex items-start gap-3 transition ${isSelected ? (correctInstantLocked ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30' : (failedInstant ? 'border-rose-400 bg-rose-50 dark:bg-rose-950/30' : 'border-blue-500 bg-blue-50 dark:bg-blue-950/30')) : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-[#1C1C1E]'} ${(failedInstant || correctInstantLocked) && !isSelected ? 'opacity-55' : ''}`;
           const correctIndex = q.options.findIndex((item) => item.answer);
-          const showCorrect = failedInstant && optIdx === correctIndex;
+          const showCorrect = (failedInstant || correctInstantLocked) && optIdx === correctIndex;
           const showWrong = failedInstant && isSelected && !opt.answer;
           row.innerHTML = `
-            <span class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 dark:border-gray-600'}">${isSelected ? '✓' : ''}</span>
-            <span class="min-w-0 flex-1 text-sm leading-relaxed text-gray-900 dark:text-gray-100"><span class="font-extrabold mr-1">${String.fromCharCode(65 + optIdx)}.</span>${escapeHtml(opt.text)}${showCorrect ? `<span class="block mt-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Respuesta correcta</span>` : ''}${showWrong ? `<span class="block mt-2 text-xs font-extrabold text-rose-700 dark:text-rose-300">Has fallado · Respuesta correcta: ${String.fromCharCode(65 + correctIndex)}</span><span class="block mt-1 text-xs text-rose-800 dark:text-rose-200">${escapeHtml(q.options[correctIndex]?.explanation || opt.explanation || 'Revisa el temario.')}</span>` : ''}</span>
+            <span class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? (correctInstantLocked ? 'border-emerald-600 bg-emerald-600 text-white' : (failedInstant ? 'border-rose-600 bg-rose-600 text-white' : 'border-blue-600 bg-blue-600 text-white')) : 'border-gray-300 dark:border-gray-600'}">${isSelected ? '✓' : ''}</span>
+            <span class="min-w-0 flex-1 text-sm leading-relaxed text-gray-900 dark:text-gray-100"><span class="font-extrabold mr-1">${String.fromCharCode(65 + optIdx)}.</span>${escapeHtml(opt.text)}${showCorrect ? `<span class="block mt-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Respuesta correcta${correctInstantLocked ? ' · bloqueada' : ''}</span>` : ''}${showWrong ? `<span class="block mt-2 text-xs font-extrabold text-rose-700 dark:text-rose-300">Has fallado · Respuesta correcta: ${String.fromCharCode(65 + correctIndex)}</span><span class="block mt-1 text-xs text-rose-800 dark:text-rose-200">${escapeHtml(q.options[correctIndex]?.explanation || opt.explanation || 'Revisa el temario.')}</span>` : ''}</span>
           `;
           row.addEventListener('click', () => handleSelectSingle(optIdx));
           els.qOptionsContainer.appendChild(row);
@@ -4183,9 +4376,12 @@
 
         if (store.session.isExamModel) {
           if (q.subjectId === 'auditoria-sociolaboral') {
-            // Auditoría: 20 preguntas de respuesta única; cada acierto aporta 0,15
-            // puntos, hasta un máximo de 3. La nota final se expresa sobre 10.
-            if (correctInQuestion === 1) examGrade += 0.15;
+            // Auditoría: +1 por acierto, -0,5 por fallo y 0 si queda sin responder.
+            const selectedIndex = answers.findIndex((value) => value === 'selected');
+            if (selectedIndex >= 0) {
+              if (correctInQuestion === 1) examGrade += 1;
+              else examGrade -= 0.5;
+            }
           } else {
             // Se conserva sin cambios el baremo original de Dirección y Gestión de RRHH.
             if (correctInQuestion === 4) examGrade += 0.25;
@@ -4218,7 +4414,8 @@
         totalQuestions: store.session.questionIds.length,
         isExamModel: Boolean(store.session.isExamModel),
         examPoints: Math.round(examGrade * 100) / 100,
-        examGrade: Math.round((examGrade / 3) * 10 * 100) / 100,
+        examGrade: Math.round(((getActiveSubject()?.id === 'auditoria-sociolaboral' ? examGrade / 20 : (examGrade / 3) * 10)) * 100) / 100,
+        examSubjectId: getActiveSubject()?.id || 'rrhh',
         failedItems,
         clearedWrongQuestions
       };
@@ -4265,7 +4462,7 @@
         : '';
 
       const examGradeBanner = summary.isExamModel
-        ? `<div class="rounded-2xl p-3.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 text-violet-950 dark:text-violet-200"><div class="text-[10px] font-extrabold uppercase tracking-wider">Nota del examen</div><div class="text-2xl font-black mt-0.5">${summary.examPoints.toFixed(2).replace('.', ',')}/3 = ${summary.examGrade.toFixed(2).replace('.', ',')}</div></div>`
+        ? `<div class="rounded-2xl p-3.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 text-violet-950 dark:text-violet-200"><div class="text-[10px] font-extrabold uppercase tracking-wider">Nota del examen</div><div class="text-2xl font-black mt-0.5">${summary.examSubjectId === 'auditoria-sociolaboral' ? `${summary.examPoints.toFixed(2).replace('.', ',')}/20 = ${summary.examGrade.toFixed(2).replace('.', ',')}` : `${summary.examPoints.toFixed(2).replace('.', ',')}/3 = ${summary.examGrade.toFixed(2).replace('.', ',')}`}</div></div>`
         : '';
 
       if (summary.failedItems.length === 0) {
