@@ -3299,9 +3299,16 @@
           if (finished) return;
           finished = true;
           activeView?.removeEventListener('transitionend', finish);
-          clearSwipeStyles();
           if (complete) {
+            // Cambiar la vista mientras la copia de fondo sigue visible.
+            // Así la vista real queda montada antes de retirar la copia y se evita
+            // el destello/reinicio visual al terminar el gesto.
             handleBackButton();
+            const revealedView = getVisibleView();
+            if (revealedView) revealedView.classList.remove('animate-card');
+            clearSwipeStyles();
+          } else {
+            clearSwipeStyles();
           }
         };
         activeView.addEventListener('transitionend', finish, { once: true });
